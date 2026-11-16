@@ -35,8 +35,19 @@ a { color: inherit; }
 }
 .nav-wrap {
     width: min(1120px, calc(100% - 40px)); min-height: 74px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between; gap: 240px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
 }
+
+.nav-wrap form {
+    width:auto;
+    margin:0;
+    flex-shrink:0;
+    }
+.nav-wrap button {
+    width: auto;
+    white-space: nowrap;
+    } 
+
 .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
 .brand-mark {
     width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px;

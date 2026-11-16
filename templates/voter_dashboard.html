@@ -35,8 +35,17 @@ a { color: inherit; }
 }
 .nav-wrap {
     width: min(1120px, calc(100% - 40px)); min-height: 74px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between; gap: 240px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
 }
+.nav-wrap form {
+    width:auto;
+    margin:0;
+    flex-shrink:0;
+    }
+.nav-wrap button {
+    width: auto;
+    white-space: nowrap;
+    }
 .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
 .brand-mark {
     width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px;
@@ -146,13 +155,13 @@ input[type="radio"] { accent-color: var(--primary); }
     </section>
     <div class="form-intro">
         <h2>Available elections</h2>
-        <p>These elections are currently marked as ongoing.</p>
+        <p>view upcoming elections and participate in elections that are currently ongoing.</p>
     </div>
     {% if elections %}
         <section class="grid">
         {% for election in elections %}
             <article class="content-card">
-                <span class="pill">Ongoing election</span>
+                <span class="pill"> {{election["status"] | capitalize }} election</span>
                 <h3 style="margin-top:14px">{{ election["title"] }}</h3>
                 <p>{{ election["des"] }}</p>
                 <div class="divider"></div>
@@ -169,8 +178,8 @@ input[type="radio"] { accent-color: var(--primary); }
     {% else %}
         <section class="panel empty-state">
             <div style="font-size:30px;margin-bottom:8px" aria-hidden="true">◷</div>
-            <h3>No ongoing elections</h3>
-            <p>There are no elections available at the moment. Please check again later.</p>
+            <h3>No available elections</h3>
+            <p>There are no upcoming or ongoing elections available at the moment. Please check again later.</p>
         </section>
     {% endif %}
 </main>

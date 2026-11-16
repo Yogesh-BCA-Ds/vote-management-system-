@@ -770,6 +770,7 @@ def voter_dashboard():
     conn.execute("""
     UPDATE election
     SET status = CASE
+        WHEN status = 'cancelled' THEN 'cancelled'
         WHEN start_date > %s THEN 'upcoming'
         WHEN end_date > %s THEN 'ongoing'
         ELSE 'completed'
@@ -790,7 +791,7 @@ def voter_dashboard():
         elections = conn.execute("""
             SELECT *
             FROM election
-            WHERE status = 'ongoing'
+            WHERE status IN ('upcoming','ongoing') ORDER BY start_date ASC
         """).fetchall()
 
     finally:
