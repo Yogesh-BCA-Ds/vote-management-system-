@@ -204,6 +204,36 @@
             <button class="full" type="submit">Add candidate</button>
             <p id="form-message" class="success-message" role="status" hidden></p>
         </form>
+        <div class="divider"></div>
+
+<h2>My Applications</h2>
+
+{% if applications %}
+
+    {% for application in applications %}
+
+        <div class="content-card">
+
+            <h3>{{ application["title"] }}</h3>
+
+            <p>Candidate: {{ application["name"] }}</p>
+
+            <p>
+                Status:
+                <strong>
+                    {{ application["approval_status"] | capitalize }}
+                </strong>
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>You haven't applied to any elections yet.</p>
+
+{% endif %}
     </section>
 </main>
 

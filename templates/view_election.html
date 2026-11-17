@@ -143,25 +143,101 @@ input[type="radio"] { accent-color: var(--primary); }
         <h2>Meet the candidates</h2>
         <p>Review the available candidate profiles and their stated priorities.</p>
     </div>
-    {% if candidates %}
-        <section class="grid">
+    
+{% if not eligible %}
+
+    <div class="panel empty-state">
+        <h3>You are not eligible for this election</h3>
+        <p>Your registered state is not included in this election.</p>
+    </div>
+
+{% elif candidates %}
+
+    <section class="grid">
+
         {% for candidate in candidates %}
+
             <article class="content-card">
-                <div class="brand-mark" style="margin-bottom:16px" aria-hidden="true">C</div>
+
                 <h3>{{ candidate["name"] }}</h3>
-                <p><strong style="color:#dbe4f4">Party / group:</strong> {{ candidate["party"] or "Not specified" }}</p>
-                <div class="divider"></div>
-                <p style="color:#dbe4f4;font-weight:700;font-size:13px">Manifesto</p>
-                <p>{{ candidate["manifesto"] or "No manifesto has been provided." }}</p>
+
+                <p>
+                    Party:
+                    {{ candidate["party"] or "Not specified" }}
+                </p>
+
+                <p>
+                    {{ candidate["manifesto"] or "No manifesto provided." }}
+                </p>
+
             </article>
+
         {% endfor %}
+
+    </section>
+
+    {% if has_voted %}
+
+        <div class="panel empty-state">
+            <h3>You have already voted</h3>
+            <p>Your vote has already been recorded for this election.</p>
+        </div>
+
+    {% elif can_vote %}
+
+        <section class="panel" style="margin-top:25px">
+
+            <h2>Cast your vote</h2>
+
+            <form method="POST" action="{{ url_for('cast_vote') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <input type="hidden"
+                       name="election_id"
+                       value="{{ election['election_id'] }}">
+
+                {% for candidate in candidates %}
+
+                    <div class="choice">
+                        <input type="radio"
+                               name="candidate_id"
+                               value="{{ candidate['candidate_id'] }}"
+                               required>
+
+                        <label>{{ candidate["name"] }}</label>
+                    </div>
+
+                {% endfor %}
+
+                <button type="submit" style="margin-top:20px">
+                    Submit vote
+                </button>
+
+            </form>
+
         </section>
+
     {% else %}
-        <section class="panel empty-state">
-            <h3>No candidates listed yet</h3>
-            <p>Candidate information will appear here when it has been added to this election.</p>
-        </section>
+
+        <div class="panel empty-state">
+            <h3>Voting is not currently available</h3>
+            <p>This election is outside its voting window.</p>
+        </div>
+
     {% endif %}
+
+{% else %}
+
+    <section class="panel empty-state">
+        <h3>No approved candidates</h3>
+        <p>There are currently no approved candidates for this election.</p>
+    </section>
+
+{% endif %}
+
     <div class="form-links" style="margin-top:26px"><a href="{{ url_for('voter_dashboard') }}">← Back to voter dashboard</a></div>
 </main>
 <footer class="site-footer">

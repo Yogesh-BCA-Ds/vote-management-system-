@@ -58,7 +58,21 @@ def get_db():
         cursor_factory=RealDictCursor
     )
     return DBConnection(connection)
-    
+
+def check_region_eligibility(voter_state, election_elg):
+
+    if not voter_state or not election_elg:
+        return False
+
+    voter_region = voter_state.strip().lower().replace(" ", "_")
+
+    eligible_regions = [
+        region.strip().lower().replace(" ", "_")
+        for region in election_elg.split(",")
+    ]
+
+    return "all" in eligible_regions or voter_region in eligible_regions
+        
 def refresh_election_status():
     now = datetime.utcnow() + timedelta(hours=5, minutes=30)
 
@@ -665,103 +679,98 @@ def data():
 @app.route("/candidate", methods=["GET", "POST"])
 @approved_required("candidate")
 def candidate():
+
     conn = get_db()
 
-    if request.method == "GET":
+    try:
+        now = datetime.utcnow() + timedelta(hours=5, minutes=30)
 
-        elections = conn.execute("""
-            SELECT election_id, title
+        if request.method == "GET":
+
+            elections = conn.execute("""
+                SELECT election_id, title
+                FROM election
+                WHERE status = 'upcoming'
+                  AND start_date > %s
+                ORDER BY start_date
+            """, (now,)).fetchall()
+
+            applications = conn.execute("""
+                SELECT c.name, c.party, c.approval_status,
+                       e.title
+                FROM candidate c
+                JOIN election e
+                    ON c.election_id = e.election_id
+                WHERE c.user_id = %s
+                ORDER BY c.candidate_id DESC
+            """, (session["user_id"],)).fetchall()
+
+            return render_template(
+                "candidate.html",
+                elections=elections,
+                applications=applications
+            )
+
+        election_id = request.form.get("election_id", "").strip()
+        name = request.form.get("name", "").strip()
+        party = request.form.get("party", "").strip()
+        manifesto = request.form.get("manifesto", "").strip()
+
+        if not election_id.isdigit() or not name:
+            abort(400, description="Invalid candidate application.")
+
+        if len(name) < 2 or len(name) > 80:
+            abort(400, description="Invalid candidate name.")
+
+        if len(party) > 80 or len(manifesto) > 1000:
+            abort(400, description="Candidate details exceed allowed limits.")
+
+        election = conn.execute("""
+            SELECT election_id
             FROM election
-            ORDER BY election_id DESC
-        """).fetchall()
+            WHERE election_id = %s
+              AND status = 'upcoming'
+              AND start_date > %s
+        """, (election_id, now)).fetchone()
 
+        if not election:
+            abort(400, description="This election is not accepting applications.")
+
+        conn.execute("""
+            INSERT INTO candidate (
+                user_id,
+                election_id,
+                name,
+                party,
+                manifesto,
+                approval_status
+            )
+            VALUES (%s, %s, %s, %s, %s, 'pending')
+        """, (
+            session["user_id"],
+            election_id,
+            name,
+            party,
+            manifesto
+        ))
+
+        conn.commit()
+
+    except psycopg2.IntegrityError:
+        conn.rollback()
+        abort(409, description="You have already applied to this election.")
+
+    finally:
         conn.close()
 
-        return render_template(
-            "candidate.html",
-            elections=elections
-        )
-
-    election_id = request.form["election_id"]
-    name = request.form["name"]
-    party = request.form["party"]
-    manifesto = request.form["manifesto"]
-
+    return render_template(
+        "status.html",
+        title="Application Submitted",
+        message="Your candidate application is waiting for owner approval.",
+        link_url=url_for("candidate"),
+        link_text="Back to candidate dashboard"
+    )
     
-    # Remove unnecessary whitespace
-    name = name.strip()
-    party = party.strip()
-    manifesto = manifesto.strip()
-
-    # 1. Validate required fields
-    if not election_id.strip() or not name:
-        conn.close()
-        return render_template("candidate.html",
-        elections=elections,
-        error="Election and candidate name are required."), 400
-
-    # 2. Validate candidate name
-    if len(name) < 2 or len(name) > 80:
-        conn.close()
-        return render_template("candidate.html",
-        elections=elections,
-        error = "Candidate name must be 2–80 characters."), 400
-
-    if not re.fullmatch(r"[^\W\d_][\w\s.'’-]*", name, re.UNICODE):
-        conn.close()
-        return render_template("candidate.html",
-        elections=elections,
-        error="Candidate name contains invalid characters."), 400
-
-    # 3. Validate party/group (optional)
-    if len(party) > 80:
-        conn.close()
-        return render_template("candidate.html",
-        elections=elections,
-        error="Party/group cannot exceed 80 characters."), 400
-
-    if party and not re.fullmatch(r"[\w\s&.,'’()/-]+", party, re.UNICODE):
-        conn.close()
-        return render_template("candidate.html",
-        elections=elections,
-        error="Party/group contains invalid characters."), 400
-
-    # 4. Validate manifesto (optional)
-    if len(manifesto) > 1000:
-        conn.close()
-        return render_template("candidate.html",
-        elections=elections,
-        error="Manifesto cannot exceed 1000 characters."), 400
-
-    election = conn.execute(
-    "SELECT election_id FROM election WHERE election_id = %s",(election_id,)).fetchone()
-
-    if election is None:
-        conn.close()
-        
-        return render_template("candidate.html",
-        elections=elections,
-        error="Selected election does not exist."), 400
-    conn.execute("""
-        INSERT INTO candidate
-        (election_id, name, party, manifesto)
-        VALUES (%s, %s, %s, %s)
-    """, (
-        election_id,
-        name,
-        party,
-        manifesto
-    ))
-
-    conn.commit()
-    conn.close()
-
-    return render_template("status.html",
-                           title = "Candidate added",
-                           message = "The candidate has been added successfully.",
-                           link_url = url_for("candidate"),
-                           link_text = "add another candidate")
-
 @app.route("/voter/dashboard")
 @approved_required("voter")
 def voter_dashboard():
@@ -801,27 +810,30 @@ def voter_dashboard():
         "voter_dashboard.html",
         elections=elections
     )
-
+    
 @app.route("/view_election", methods=["POST"])
 @approved_required("voter")
 def view_election():
 
     election_id = request.form.get("election_id")
 
+    if not election_id or not election_id.isdigit():
+        abort(400)
+
     conn = get_db()
 
     try:
-        # Check whether the voter has an active profile
+        user_id = session["user_id"]
+
         profile = conn.execute("""
-            SELECT is_active
+            SELECT state, is_active
             FROM voters
             WHERE user_id = %s
-        """, (session["user_id"],)).fetchone()
+        """, (user_id,)).fetchone()
 
         if not profile or not profile["is_active"]:
-            abort(403, description="An active voter profile is required.")
+            abort(403, description="Active voter profile required.")
 
-        # Fetch the selected election
         election = conn.execute("""
             SELECT *
             FROM election
@@ -829,14 +841,36 @@ def view_election():
         """, (election_id,)).fetchone()
 
         if not election:
-            abort(404, description="Election not found.")
+            abort(404)
 
-        # Fetch candidates for that election
         candidates = conn.execute("""
-            SELECT *
+            SELECT candidate_id, name, party, manifesto
             FROM candidate
             WHERE election_id = %s
+              AND approval_status = 'approved'
+            ORDER BY candidate_id
         """, (election_id,)).fetchall()
+
+        has_voted = conn.execute("""
+            SELECT vote_id
+            FROM vote
+            WHERE user_id = %s
+              AND election_id = %s
+        """, (user_id, election_id)).fetchone()
+
+        now = datetime.utcnow() + timedelta(hours=5, minutes=30)
+
+        eligible = check_region_eligibility(
+            profile["state"],
+            election["elg"]
+        )
+
+        can_vote = (
+            eligible
+            and election["start_date"] <= now < election["end_date"]
+            and election["status"] != "cancelled"
+            and not has_voted
+        )
 
     finally:
         conn.close()
@@ -844,7 +878,124 @@ def view_election():
     return render_template(
         "view_election.html",
         election=election,
-        candidates=candidates
+        candidates=candidates,
+        can_vote=can_vote,
+        has_voted=bool(has_voted),
+        eligible=eligible
+    )
+
+@app.route("/cast_vote", methods=["POST"])
+@approved_required("voter")
+def cast_vote():
+
+    election_id = request.form.get("election_id", "")
+    candidate_id = request.form.get("candidate_id", "")
+
+    if not election_id.isdigit() or not candidate_id.isdigit():
+        abort(400, description="Invalid voting request.")
+
+    user_id = session["user_id"]
+
+    conn = get_db()
+
+    try:
+        # Check voter profile
+        voter = conn.execute("""
+            SELECT state, is_active
+            FROM voters
+            WHERE user_id = %s
+        """, (user_id,)).fetchone()
+
+        if not voter or not voter["is_active"]:
+            abort(403, description="Active voter profile required.")
+
+        # Check election and voting window
+        election = conn.execute("""
+            SELECT election_id, start_date, end_date, status, elg
+            FROM election
+            WHERE election_id = %s
+        """, (election_id,)).fetchone()
+
+        if not election:
+            abort(404, description="Election not found.")
+
+        now = datetime.utcnow() + timedelta(hours=5, minutes=30)
+
+        if not (
+            election["start_date"] <= now < election["end_date"]
+        ) or election["status"] == "cancelled":
+
+            abort(400, description="Voting is not currently open.")
+
+        # Check geographical eligibility
+        if not check_region_eligibility(
+            voter["state"],
+            election["elg"]
+        ):
+            abort(403, description="You are not eligible for this election.")
+
+        # Check selected candidate belongs to this election
+        # and has been approved
+        candidate = conn.execute("""
+            SELECT candidate_id
+            FROM candidate
+            WHERE candidate_id = %s
+              AND election_id = %s
+              AND approval_status = 'approved'
+        """, (candidate_id, election_id)).fetchone()
+
+        if not candidate:
+            abort(400, description="Invalid or unapproved candidate.")
+
+        # Application-level duplicate check
+        existing_vote = conn.execute("""
+            SELECT vote_id
+            FROM vote
+            WHERE user_id = %s
+              AND election_id = %s
+        """, (user_id, election_id)).fetchone()
+
+        if existing_vote:
+            abort(409, description="You have already voted.")
+
+        # Record vote
+        conn.execute("""
+            INSERT INTO vote (
+                user_id,
+                election_id,
+                candidate_id,
+                is_valid
+            )
+            VALUES (%s, %s, %s, TRUE)
+        """, (
+            user_id,
+            election_id,
+            candidate_id
+        ))
+
+        # Update existing candidate vote count
+        conn.execute("""
+            UPDATE candidate
+            SET vote_count = COALESCE(vote_count, 0) + 1
+            WHERE candidate_id = %s
+        """, (candidate_id,))
+
+        conn.commit()
+
+    except psycopg2.errors.UniqueViolation:
+        conn.rollback()
+
+        abort(409, description="You have already voted.")
+
+    finally:
+        conn.close()
+
+    return render_template(
+        "status.html",
+        title="Vote Successfully Recorded",
+        message="Your vote has been recorded successfully.",
+        link_url=url_for("voter_dashboard"),
+        link_text="Return to dashboard"
     )
     
 @app.route("/owner/applications")
@@ -933,6 +1084,81 @@ def review_application(user_id):
 
     return redirect(url_for("applications"))
 
+@app.route("/owner/candidates")
+@owner_required
+def owner_candidates():
+
+    conn = get_db()
+
+    try:
+        candidates = conn.execute("""
+            SELECT
+                c.candidate_id,
+                c.name,
+                c.party,
+                c.manifesto,
+                c.approval_status,
+                e.title,
+                u.username
+            FROM candidate c
+            JOIN election e
+                ON c.election_id = e.election_id
+            LEFT JOIN newuser u
+                ON c.user_id = u.user_id
+            WHERE c.user_id IS NOT NULL
+            ORDER BY
+                CASE c.approval_status
+                    WHEN 'pending' THEN 0
+                    ELSE 1
+                END,
+                c.candidate_id DESC
+        """).fetchall()
+
+    finally:
+        conn.close()
+
+    return render_template(
+        "owner_candidates.html",
+        candidates=candidates
+    )
+
+
+@app.route(
+    "/owner/candidates/<int:candidate_id>/review",
+    methods=["POST"]
+)
+@owner_required
+def review_candidate(candidate_id):
+
+    action = request.form.get("action", "").strip().lower()
+
+    if action not in ("approve", "reject"):
+        abort(400, description="Invalid review action.")
+
+    status = "approved" if action == "approve" else "rejected"
+
+    conn = get_db()
+
+    try:
+        result = conn.execute("""
+            UPDATE candidate
+            SET approval_status = %s
+            WHERE candidate_id = %s
+              AND user_id IS NOT NULL
+              AND approval_status = 'pending'
+            RETURNING candidate_id
+        """, (status, candidate_id)).fetchone()
+
+        if not result:
+            abort(404, description="Pending candidate application not found.")
+
+        conn.commit()
+
+    finally:
+        conn.close()
+
+    return redirect(url_for("owner_candidates"))
+    
 if __name__ == '__main__':
     app.run(debug=False)
 
