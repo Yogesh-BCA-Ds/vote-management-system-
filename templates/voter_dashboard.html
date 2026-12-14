@@ -155,6 +155,22 @@ input[type="radio"] { accent-color: var(--primary); }
     </section>
     <div class="form-intro">
         <h2>Available elections</h2>
+        {% if not voter_approved %}
+        <div style="
+            background:#422006;
+            border:1px solid #f59e0b;
+            color:#fde68a;
+            padding:16px;
+            border-radius:12px;
+            margin:20px 0;">
+            <strong>Approval pending</strong>
+            <p style="color:#fde68a;margin:8px 0 0">
+                Your voter account is awaiting admin approval.
+                You can view available elections, but you cannot
+                cast your vote until the admin approves your account.
+            </p>
+        </div>
+        {% endif %}
         <p>view upcoming elections and participate in elections that are currently ongoing.</p>
     </div>
     {% if elections %}

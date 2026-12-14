@@ -2,7 +2,7 @@ from flask import *
 from datetime import datetime,timedelta
 from getpass import getpass
 from backend.owner_setup import create_initial_owner
-from backend.auth import approved_required, owner_required
+from backend.auth import approved_required, owner_required,voter_required
 from dotenv import load_dotenv
 from flask_wtf.csrf import CSRFProtect
 import os
@@ -10,6 +10,7 @@ import psycopg2
 from psycopg2.extras import RealDictCursor
 import re
 import click
+
 
 from werkzeug.security import generate_password_hash,check_password_hash
  
@@ -98,6 +99,7 @@ def update_election_status():
     
 approved_required = approved_required(get_db)
 owner_required = owner_required(get_db)
+voter_required = voter_required(get_db)
 
 @app.cli.command("create-owner")
 def create_owner():
@@ -168,14 +170,15 @@ def login():
             ), 403
 
         if user["application_status"] == "rejected":
-            return render_template(
-                "index.html",
-                error="Your application was rejected. Please contact the owner."
-            ), 403
-            
-        if (user["application_status"] != "approved" or not user["is_verified"]):
-            return render_template("index.html",error = "your application is pending approval. please try again later"),403
+            return render_template("index.html",
+                                    error="Your application was rejected. Please contact the owner."), 403
 
+        # Candidates and admins must still be approved before login.
+        # Voters can log in while their approval is pending.
+        if user["role"] != "voter":
+            if (user["application_status"] != "approved" or not user["is_verified"]):
+                return render_template("index.html",
+                                       error="Your application is pending approval. Please try again later."), 403
         session.clear()
         session.permanent = True
         session["user_id"] = user["user_id"]
@@ -200,12 +203,10 @@ def login():
                     username=user["username"]
                 )
 
-            if not profile["is_active"]:
+            if (not profile["is_active"] and user["application_status"] == "approved"):
                 session.clear()
-                return render_template(
-                    "index.html",
-                    error="Your voter profile is inactive. Contact the owner."
-                ), 403
+                return render_template("index.html",
+                                       error="Your voter profile is inactive. Contact the owner."), 403
 
             return redirect(url_for("voter_dashboard"))
 
@@ -247,7 +248,7 @@ def manager():
     return render_template("manager.html", username=user["username"])
             
 @app.route("/voter", methods=["POST"])
-@approved_required("voter")
+@voter_required
 def voter():
 
     user_id = session["user_id"]
@@ -665,11 +666,25 @@ def data():
     finally:
         conn.close()
 
-    return render_template(
+    if role == "voter":
+        return render_template(
+        "status.html",
+        title="Account Created Successfully",
+        message=(
+            "Your voter account has been created successfully. "
+            "You can now sign in and view available elections. "
+            "Admin approval is required only before you can vote."
+        ),
+        link_url=url_for("home_page"),
+        link_text="Sign in"
+    )
+
+    else:
+        return render_template(
         "status.html",
         title="Application Submitted",
         message=(
-            "Your account application has been submitted. "
+            "Your candidate application has been submitted. "
             "You can sign in after the owner approves it."
         ),
         link_url=url_for("home_page"),
@@ -772,7 +787,7 @@ def candidate():
     )
     
 @app.route("/voter/dashboard")
-@approved_required("voter")
+@voter_required
 def voter_dashboard():
     conn = get_db()
     now = datetime.utcnow() + timedelta(hours=5, minutes=30)
@@ -788,31 +803,29 @@ def voter_dashboard():
 
     conn.commit()
     try:
-        profile = conn.execute("""
-            SELECT is_active
-            FROM voters
-            WHERE user_id = %s
-        """, (session["user_id"],)).fetchone()
-
-        if not profile or not profile["is_active"]:
-            abort(403, description="An active voter profile is required.")
-
+        profile = conn.execute("""SELECT is_active
+                                  FROM voters
+                                  WHERE user_id = %s""", (session["user_id"],)).fetchone()
+        if not profile:
+            abort(403, description="Please complete your voter profile.")
         elections = conn.execute("""
             SELECT *
             FROM election
             WHERE status IN ('upcoming','ongoing') ORDER BY start_date ASC
         """).fetchall()
-
+        user_status = conn.execute("""SELECT application_status, is_verified
+                                      FROM newuser
+                                      WHERE user_id = %s""", (session["user_id"],)).fetchone()
     finally:
         conn.close()
 
     return render_template(
         "voter_dashboard.html",
-        elections=elections
-    )
+        elections=elections,
+        voter_approved=(user_status["application_status"] == "approved" and user_status["is_verified"]))
     
 @app.route("/view_election", methods=["POST"])
-@approved_required("voter")
+@voter_required
 def view_election():
 
     election_id = request.form.get("election_id")
@@ -831,9 +844,16 @@ def view_election():
             WHERE user_id = %s
         """, (user_id,)).fetchone()
 
-        if not profile or not profile["is_active"]:
-            abort(403, description="Active voter profile required.")
+        if not profile:
+            abort(403, description="Please complete your voter profile.")
+        user_status = conn.execute("""
+                                   SELECT application_status, is_verified
+                                   FROM newuser
+                                   WHERE user_id = %s
+                                   """, (user_id,)).fetchone()
 
+        voter_approved = (user_status["application_status"] == "approved" and user_status["is_verified"])
+        
         election = conn.execute("""
             SELECT *
             FROM election
@@ -866,11 +886,13 @@ def view_election():
         )
 
         can_vote = (
-            eligible
-            and election["start_date"] <= now < election["end_date"]
-            and election["status"] != "cancelled"
-            and not has_voted
-        )
+    voter_approved
+    and profile["is_active"]
+    and eligible
+    and election["start_date"] <= now < election["end_date"]
+    and election["status"] != "cancelled"
+    and not has_voted
+)
 
     finally:
         conn.close()
@@ -881,11 +903,12 @@ def view_election():
         candidates=candidates,
         can_vote=can_vote,
         has_voted=bool(has_voted),
-        eligible=eligible
+        eligible=eligible,
+        voter_approved=voter_approved
     )
 
 @app.route("/cast_vote", methods=["POST"])
-@approved_required("voter")
+@voter_required
 def cast_vote():
 
     election_id = request.form.get("election_id", "")
@@ -895,6 +918,31 @@ def cast_vote():
         abort(400, description="Invalid voting request.")
 
     user_id = session["user_id"]
+    # Check one-time voter approval before accepting a vote.
+    conn = get_db()
+
+    try:
+        user_status = conn.execute("""
+        SELECT application_status, is_verified
+        FROM newuser
+        WHERE user_id = %s
+          AND role = 'voter'
+    """, (user_id,)).fetchone()
+
+        if (
+        not user_status
+        or user_status["application_status"] != "approved"
+        or not user_status["is_verified"]
+    ):
+            abort(
+            403,
+            description=(
+                "Your voter approval is pending. "
+                "Please wait for admin approval before voting."
+            )
+        )
+    finally:
+        conn.close()
 
     conn = get_db()
 

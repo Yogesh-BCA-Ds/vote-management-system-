@@ -143,7 +143,24 @@ input[type="radio"] { accent-color: var(--primary); }
         <h2>Meet the candidates</h2>
         <p>Review the available candidate profiles and their stated priorities.</p>
     </div>
-    
+    {% if not voter_approved %}
+<div style="
+    background:#422006;
+    border:1px solid #f59e0b;
+    color:#fde68a;
+    padding:16px;
+    border-radius:12px;
+    margin:20px 0;
+">
+    <h3>Voter approval pending</h3>
+    <p style="color:#fde68a">
+        Your account has not yet been approved by the admin.
+        You cannot vote until your account is approved.
+        Please check again later.
+    </p>
+</div>
+{% endif %}
+
 {% if not eligible %}
 
     <div class="panel empty-state">
