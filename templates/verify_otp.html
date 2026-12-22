@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP | CivicVote</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            width: 90%;
+            max-width: 400px;
+            background: #172033;
+            padding: 30px;
+            border-radius: 14px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            box-sizing: border-box;
+            border-radius: 7px;
+        }
+
+        input {
+            border: 1px solid #475569;
+            background: #0b1120;
+            color: white;
+        }
+
+        button {
+            border: none;
+            background: #6366f1;
+            color: white;
+            cursor: pointer;
+        }
+
+        a {
+            color: #a5b4fc;
+        }
+
+        .message {
+            color: #c7d2fe;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <h2>Verify your email</h2>
+
+    <p>Enter your registered email and the six-digit OTP sent to you.</p>
+
+    {% if message %}
+        <p class="message">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Registered email"
+            required
+        >
+
+        <input
+            type="text"
+            name="otp"
+            placeholder="Enter 6-digit OTP"
+            maxlength="6"
+            pattern="[0-9]{6}"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            required
+        >
+
+        <button type="submit">
+            Verify OTP
+        </button>
+
+    </form>
+
+    <p>
+        <a href="{{ url_for('password_reset.forgot_password') }}">
+            Request another OTP
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>

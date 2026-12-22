@@ -6,6 +6,7 @@ from backend.auth import approved_required, owner_required,voter_required
 from dotenv import load_dotenv
 from flask_wtf.csrf import CSRFProtect
 from backend.owner_management import register_owner_management
+from backend.password_reset import register_password_reset
 import os
 import psycopg2
 from psycopg2.extras import RealDictCursor
@@ -1279,6 +1280,7 @@ def review_candidate(candidate_id):
 
     return redirect(url_for("owner_candidates"))
 
+register_password_reset(app,get_db)
 register_owner_management(app,get_db,owner_required)
     
 if __name__ == '__main__':

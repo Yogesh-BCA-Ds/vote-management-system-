@@ -177,7 +177,14 @@ input[type="radio"] { accent-color: var(--primary); }
             </div>
             <button class="full" type="submit">Sign in <span aria-hidden="true">→</span></button>
         </form>
-        <div class="form-links">New to the portal? <a href="{{ url_for('register_page') }}">Create an account</a></div>
+        <div class="form-links">
+               <a href="{{ url_for('password_reset.forgot_password') }}">Forgot password?</a>
+        </div>
+
+        <div class="form-links">
+              New to the portal?
+              <a href="{{ url_for('register_page') }}">Create an account </a>
+        </div>
     </section>
 </main>
 <footer class="site-footer">
