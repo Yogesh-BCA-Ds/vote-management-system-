@@ -1,151 +1,685 @@
+
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An election management project for organizing voter access, candidate registration, and election information.">
-  <title>CivicVote Portal | Educational Election Management Project</title>
-  <meta name="google-site-verification" content="yXOB0tYj4gjPv3Smw1vCRbY6BF4AtHqt_FflR_2XcBg" />
+
+  <meta name="description"
+        content="CivicVote Portal - An educational election management platform.">
+
+  <title>CivicVote Portal | Election Management</title>
+
+  <meta name="google-site-verification"
+        content="yXOB0tYj4gjPv3Smw1vCRbY6BF4AtHqt_FflR_2XcBg">
+
   <style>
-    :root{color-scheme:light;--bg:#f7f9fc;--card:#fff;--text:#18243a;--muted:#64748b;--line:#e3e8f0;--accent:#2563eb;--soft:#eaf1ff;--shadow:0 18px 55px #1725540c}
-    [data-theme="dark"]{color-scheme:dark;--bg:#0d1423;--card:#151f31;--text:#edf3ff;--muted:#a5b2c8;--line:#29364b;--accent:#7da7ff;--soft:#1d2c48;--shadow:0 18px 55px #0003}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1080px,90%);margin:auto}
-    header{border-bottom:1px solid var(--line);background:var(--card)}
-    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-    .brand{font-size:1.12rem;font-weight:800;letter-spacing:-.5px;white-space:nowrap}
-    .brand span{color:var(--accent)}
-    .nav-right{display:flex;align-items:center;gap:18px}
-    .developer{font-size:.82rem;color:var(--muted)}
-    .developer b{color:var(--text)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 17px;border:1px solid var(--line);border-radius:10px;font-weight:650;font-size:.92rem;cursor:pointer;background:var(--card);color:var(--text)}
-    .primary{background:var(--accent);border-color:var(--accent);color:white}
-    .theme{font-size:1.1rem;padding:9px 12px}
-    main{padding:64px 0 72px}
-    .hero{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:55px}
-    .eyebrow{display:inline-block;background:var(--soft);color:var(--accent);padding:6px 12px;border-radius:30px;font-size:.8rem;font-weight:750}
-    h1{font-size:clamp(2.5rem,6vw,4.3rem);line-height:1.08;letter-spacing:-2.5px;margin:20px 0}
-    h1 span{color:var(--accent)}
-    .intro{font-size:1.08rem;color:var(--muted);max-width:590px}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
-    .note{font-size:.83rem;color:var(--muted);margin-top:20px}
-    .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
-    .panel h2{margin:0 0 7px;font-size:1.25rem}
-    .panel>p{color:var(--muted);font-size:.92rem;margin-top:0}
-    .feature{display:flex;gap:13px;padding:16px 0;border-top:1px solid var(--line)}
-    .feature-icon{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:var(--soft);font-size:1.25rem}
-    .feature strong{display:block}
-    .feature small{color:var(--muted);font-size:.87rem}
-    .about{margin-top:64px;padding:28px 0 0;border-top:1px solid var(--line)}
-    .about h2{font-size:1.6rem;margin-bottom:8px}
-    .about p{color:var(--muted);max-width:760px;margin:0}
-    footer{border-top:1px solid var(--line);background:var(--card);padding:24px 0}
-    .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-    footer p{margin:0;color:var(--muted);font-size:.88rem}
-    footer a{color:var(--accent)}
-    .btn:hover{filter:brightness(.96)}
-    a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-    .developer:hover { color:var(--accent); }
-    .developer:hover b { color:var(--accent); }
-    @media(max-width:720px){nav{padding:15px 0;align-items:flex-start}.nav-right{gap:9px;flex-wrap:wrap;justify-content:flex-end}.developer{display:none}main{padding:42px 0 52px}.hero{grid-template-columns:1fr;gap:32px}h1{letter-spacing:-1.5px}.about{margin-top:42px}}
-    @media(max-width:390px){.brand{font-size:1rem}.btn{padding:9px 11px}.nav-right{gap:6px}}
-    
-.public-links {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    text-align:center;
-}
+    :root {
+      color-scheme: light;
 
-.public-links a {
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 650;
-    padding: 8px 0;
-    
-}
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #17243b;
+      --muted: #68778e;
+      --line: #e5eaf2;
+      --accent: #315efb;
+      --accent-hover: #244bd6;
+      --soft: #edf2ff;
+      --shadow: 0 15px 45px rgba(25, 45, 85, .06);
+    }
 
-.public-links a:hover,
-.public-links a.active {
-    color: var(--accent);
-}
-.second{
- text-align:center;
- }
-@media(max-width: 900px) {
-    nav {
-        flex-wrap: wrap;
-        padding: 15px 0;
+    [data-theme="dark"] {
+      color-scheme: dark;
+
+      --bg: #0d1423;
+      --surface: #151f31;
+      --text: #edf3ff;
+      --muted: #a5b2c8;
+      --line: #29364b;
+      --accent: #7da7ff;
+      --accent-hover: #a1bdff;
+      --soft: #1d2c48;
+      --shadow: 0 15px 45px rgba(0,0,0,.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system,
+                   "Segoe UI", sans-serif;
+      line-height: 1.65;
+      transition: background .2s, color .2s;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -.5px;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+      border-radius: 11px;
+      font-size: 21px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .developer {
+      color: var(--muted);
+      font-size: .85rem;
+      margin-right: 8px;
+    }
+
+    .developer:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 17px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      color: white;
+    }
+
+    .theme {
+      padding: 9px 12px;
+      font-size: 1.1rem;
+    }
+
+    /* NAVIGATION */
+
+    .nav-row {
+      border-top: 1px solid var(--line);
     }
 
     .public-links {
-        order: 3;
-        width: 100%;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      min-height: 48px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .public-links::-webkit-scrollbar {
+      display: none;
     }
 
     .public-links a {
-        white-space: nowrap;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      position: relative;
+      padding: 12px 0;
     }
-}
 
-.election-grid {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(270px, 1fr));
-    gap: 20px;
-}
+    .public-links a:hover,
+    .public-links a.active {
+      color: var(--accent);
+    }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
+    .public-links a.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 5px;
+    }
 
-th, td {
-    padding: 12px;
-    text-align: left;
-    border-bottom: 1px solid var(--line);
-}
+    /* MAIN */
 
-th {
-    color: var(--accent);
-}
+    main {
+      min-height: 65vh;
+      padding: 65px 0 85px;
+    }
 
-@media(max-width: 600px) {
+    /* HERO */
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 13px;
+      border-radius: 30px;
+      background: var(--soft);
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .7px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.7rem, 5.5vw, 4.4rem);
+      line-height: 1.12;
+      letter-spacing: -2.5px;
+      margin: 22px 0;
+      max-width: 650px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .intro {
+      max-width: 550px;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 29px;
+    }
+
+    .hero-note {
+      margin-top: 23px;
+      color: var(--muted);
+      font-size: .83rem;
+    }
+
+    /* HERO PANEL */
+
+    .overview {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 29px;
+      box-shadow: var(--shadow);
+    }
+
+    .overview-label {
+      color: var(--accent);
+      font-size: .77rem;
+      font-weight: 750;
+      letter-spacing: 1px;
+    }
+
+    .overview h2 {
+      font-size: 1.5rem;
+      margin: 8px 0;
+    }
+
+    .overview > p {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-top: 0;
+    }
+
+    .overview-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 17px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .overview-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+      border-radius: 11px;
+      font-size: 19px;
+    }
+
+    .overview-item strong {
+      display: block;
+      font-size: .94rem;
+    }
+
+    .overview-item small {
+      color: var(--muted);
+      font-size: .83rem;
+    }
+
+    /* FEATURES */
+
+    .section-heading {
+      margin: 85px 0 27px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.8rem;
+      margin: 0 0 7px;
+      letter-spacing: -.6px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 19px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 24px;
+      transition: .2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-card .icon {
+      width: 47px;
+      height: 47px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--soft);
+      font-size: 22px;
+      margin-bottom: 17px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      margin: 0 0 8px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: .89rem;
+      margin: 0;
+    }
+
+    /* ABOUT */
+
+    .about {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 34px;
+      margin-top: 85px;
+    }
+
+    .about h1,
+    .about h2 {
+      margin-top: 0;
+    }
+
+    .about p {
+      max-width: 800px;
+      color: var(--muted);
+    }
+
+    /* ELECTIONS */
+
+    .page-heading {
+      margin-bottom: 30px;
+    }
+
+    .page-heading h1 {
+      font-size: 2.3rem;
+      letter-spacing: -1px;
+      margin: 0 0 8px;
+    }
+
+    .page-heading p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .election-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 23px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      min-width: 0;
+    }
+
+    .panel h2 {
+      font-size: 1.15rem;
+      margin: 0 0 10px;
+    }
+
+    .panel h3 {
+      font-size: 1rem;
+    }
+
+    .panel p {
+      color: var(--muted);
+      font-size: .9rem;
+      overflow-wrap: anywhere;
+    }
+
+    .panel strong {
+      color: var(--text);
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: var(--soft);
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .note {
+      font-size: .83rem !important;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      margin-top: 18px;
+    }
+
+    /* RESULTS */
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
     table {
-        font-size: 13px;
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 400px;
+      margin-top: 15px;
     }
 
     th, td {
-        padding: 8px 5px;
+      text-align: left;
+      padding: 13px;
+      border-bottom: 1px solid var(--line);
+      font-size: .88rem;
     }
-}
 
+    th {
+      color: var(--accent);
+      background: var(--soft);
+      font-weight: 700;
+    }
 
+    /* FOOTER */
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      padding: 25px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    footer p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    footer a {
+      color: var(--accent);
+    }
+
+    /* ACCESSIBILITY */
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .hero h1 {
+        max-width: 700px;
+      }
+
+      .overview {
+        max-width: 600px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: 92%;
+      }
+
+      .header-top {
+        min-height: 67px;
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: .98rem;
+        gap: 6px;
+      }
+
+      .brand-icon {
+        width: 33px;
+        height: 33px;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+
+      .developer {
+        display: none;
+      }
+
+      .btn {
+        padding: 9px 11px;
+        font-size: .8rem;
+      }
+
+      .theme {
+        padding: 8px 10px;
+      }
+
+      .public-links {
+        gap: 23px;
+      }
+
+      main {
+        padding: 43px 0 60px;
+      }
+
+      .hero {
+        gap: 30px;
+      }
+
+      .hero h1 {
+        font-size: 2.65rem;
+        letter-spacing: -1.7px;
+      }
+
+      .intro {
+        font-size: .98rem;
+      }
+
+      .overview {
+        padding: 22px;
+      }
+
+      .section-heading {
+        margin-top: 60px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about {
+        padding: 24px;
+        margin-top: 60px;
+      }
+
+      .page-heading h1 {
+        font-size: 1.9rem;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <header>
-    <nav class="wrap">
-      
-      <a class="brand" href="{{ url_for('home_page') }}">
-          🗳️ Civic<span>Vote Portal</span>
-      </a>
-          <div class="nav-right">
+
+<header class="site-header">
+
+  <div class="container header-top">
+
+    <a class="brand" href="{{ url_for('home_page') }}">
+      <span class="brand-icon">🗳️</span>
+      <span>Civic<span>Vote</span> Portal</span>
+    </a>
+
+    <div class="header-actions">
 
       <a class="developer"
-         href="https://www.youtube.com/@wanocoder">
+         href="https://www.youtube.com/@wanocoder"
+         target="_blank"
+         rel="noopener noreferrer">
         @Wano Coder
       </a>
 
-      <button class="btn theme" id="themeToggle"
-              type="button">☾</button>
+      <button class="btn theme"
+              id="themeToggle"
+              type="button"
+              aria-label="Switch theme">
+        ☾
+      </button>
 
       <a class="btn" href="{{ url_for('login') }}">
         Login
@@ -157,89 +691,283 @@ th {
       </a>
 
     </div>
-  </nav>
 
-  <nav class="second">
-  
-     <div class="public-links">
-          <a href="{{ url_for('home_page', section='home') }}">
-               Home
-          </a>
+  </div>
 
-          <a href="{{ url_for('home_page', section='about') }}">
-              About
-          </a>
+  <div class="nav-row">
 
-          <a href="{{ url_for('home_page', section='completed') }}">
-              Completed elections
-          </a>
+    <nav class="container public-links"
+         aria-label="Main navigation">
 
-          <a href="{{ url_for('home_page', section='ongoing') }}">
-              Ongoing elections
-          </a>
+      <a href="{{ url_for('home_page', section='home') }}"
+         class="{{ 'active' if section == 'home' else '' }}">
+        Home
+      </a>
 
-          <a href="{{ url_for('home_page', section='upcoming') }}">
-             Upcoming elections
-          </a>
+      <a href="{{ url_for('home_page', section='about') }}"
+         class="{{ 'active' if section == 'about' else '' }}">
+        About
+      </a>
 
-          <a href="{{ url_for('home_page', section='results') }}">
-             Results
-          </a>
-    </div>
+      <a href="{{ url_for('home_page', section='completed') }}"
+         class="{{ 'active' if section == 'completed' else '' }}">
+        Completed Elections
+      </a>
+
+      <a href="{{ url_for('home_page', section='ongoing') }}"
+         class="{{ 'active' if section == 'ongoing' else '' }}">
+        Ongoing Elections
+      </a>
+
+      <a href="{{ url_for('home_page', section='upcoming') }}"
+         class="{{ 'active' if section == 'upcoming' else '' }}">
+        Upcoming Elections
+      </a>
+
+      <a href="{{ url_for('home_page', section='results') }}"
+         class="{{ 'active' if section == 'results' else '' }}">
+        Results
+      </a>
+
     </nav>
-</header>
-</div>
 
-<main class="wrap">
+  </div>
+
+</header>
+
+
+<main class="container">
 
   {% if section == "home" %}
 
-    <section class="hero">
-      <div>
-        <span class="eyebrow">ELECTION MANAGEMENT PROJECT</span>
+    <!-- HERO SECTION -->
 
-        <h1>A clearer way to manage <span>elections.</span></h1>
+    <section class="hero">
+
+      <div>
+
+        <span class="eyebrow">
+          ELECTION MANAGEMENT PLATFORM
+        </span>
+
+        <h1>
+          Making elections
+          <span>simpler and transparent.</span>
+        </h1>
 
         <p class="intro">
-          CivicVote Portal provides election information,
+          CivicVote Portal brings election information,
           voter registration and candidate applications
-          through one platform.
+          together in one organized platform.
+          Explore elections and stay informed.
         </p>
 
         <div class="actions">
+
           <a class="btn primary"
              href="{{ url_for('register_page') }}">
-            Get started
+            Get started →
           </a>
 
-          <a class="btn" href="{{ url_for('login') }}">
-            Login
+          <a class="btn"
+             href="{{ url_for('home_page', section='ongoing') }}">
+            Explore elections
           </a>
+
         </div>
+
+        <p class="hero-note">
+          A student-developed educational election management project.
+        </p>
+
       </div>
 
-      <aside class="panel">
+
+      <!-- OVERVIEW PANEL -->
+
+      <aside class="overview">
+
+        <span class="overview-label">
+          CIVICVOTE OVERVIEW
+        </span>
+
         <h2>Welcome to CivicVote</h2>
-        <p>Explore elections and their published results.</p>
+
+        <p>
+          A centralized platform for managing
+          election-related activities.
+        </p>
+
+        <div class="overview-item">
+
+          <div class="overview-icon">👤</div>
+
+          <div>
+            <strong>Voter Registration</strong>
+            <small>
+              Register and access voter-related services.
+            </small>
+          </div>
+
+        </div>
+
+        <div class="overview-item">
+
+          <div class="overview-icon">📋</div>
+
+          <div>
+            <strong>Candidate Applications</strong>
+            <small>
+              Manage candidate application activities.
+            </small>
+          </div>
+
+        </div>
+
+        <div class="overview-item">
+
+          <div class="overview-icon">📊</div>
+
+          <div>
+            <strong>Election Information</strong>
+            <small>
+              Explore elections and published results.
+            </small>
+          </div>
+
+        </div>
+
       </aside>
+
     </section>
+
+
+    <!-- FEATURES -->
+
+    <section>
+
+      <div class="section-heading">
+
+        <h2>Explore the platform</h2>
+
+        <p>
+          Essential features available through CivicVote Portal.
+        </p>
+
+      </div>
+
+      <div class="feature-grid">
+
+        <article class="feature-card">
+
+          <div class="icon">🗳️</div>
+
+          <h3>Election Information</h3>
+
+          <p>
+            View ongoing, upcoming and completed
+            elections in one place.
+          </p>
+
+        </article>
+
+        <article class="feature-card">
+
+          <div class="icon">👥</div>
+
+          <h3>Voter Access</h3>
+
+          <p>
+            Access voter registration and
+            election participation services.
+          </p>
+
+        </article>
+
+        <article class="feature-card">
+
+          <div class="icon">📈</div>
+
+          <h3>Published Results</h3>
+
+          <p>
+            Explore announced election results
+            and candidate vote counts.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT PREVIEW -->
+
+    <section class="about">
+
+      <h2>About CivicVote Portal</h2>
+
+      <p>
+        CivicVote Portal is an educational election
+        management project developed to demonstrate
+        how technology can organize voter access,
+        candidate registration and election information.
+      </p>
+
+      <a class="btn"
+         href="{{ url_for('home_page', section='about') }}">
+        Learn more →
+      </a>
+
+    </section>
+
 
   {% elif section == "about" %}
 
     <section class="about">
-      <h1>About CivicVote</h1>
+
+      <span class="eyebrow">ABOUT THE PROJECT</span>
+
+      <h1>About CivicVote Portal</h1>
 
       <p>
         CivicVote is an educational election management
         project developed using Python, Flask,
         PostgreSQL, HTML and CSS.
       </p>
+
+      <p>
+        The platform is designed to organize voter
+        registration, candidate applications,
+        election management and result publication
+        through a centralized web application.
+      </p>
+
+      <p>
+        Its objective is to demonstrate the practical
+        application of web development and database
+        management concepts in an election-related system.
+      </p>
+
     </section>
+
 
   {% elif section in ["completed", "ongoing", "upcoming"] %}
 
     <section>
-      <h1>{{ section|capitalize }} Elections</h1>
+
+      <div class="page-heading">
+
+        <span class="eyebrow">ELECTION DIRECTORY</span>
+
+        <h1>{{ section|capitalize }} Elections</h1>
+
+        <p>
+          Explore election information and important details.
+        </p>
+
+      </div>
 
       {% if elections %}
 
@@ -252,6 +980,10 @@ th {
               <h2>{{ election.title }}</h2>
 
               <p>{{ election.des }}</p>
+
+              <span class="status">
+                {{ election.status|capitalize }}
+              </span>
 
               <p>
                 <strong>Election type:</strong>
@@ -266,11 +998,6 @@ th {
               <p>
                 <strong>Ends:</strong>
                 {{ election.end_date }}
-              </p>
-
-              <p>
-                <strong>Status:</strong>
-                {{ election.status|capitalize }}
               </p>
 
               <p>
@@ -301,21 +1028,35 @@ th {
         </div>
 
       {% endif %}
+
     </section>
+
 
   {% elif section == "results" %}
 
     <section>
-      <h1>Election Results</h1>
+
+      <div class="page-heading">
+
+        <span class="eyebrow">ELECTION TRANSPARENCY</span>
+
+        <h1>Election Results</h1>
+
+        <p>
+          View results of elections that have been announced.
+        </p>
+
+      </div>
 
       {% if results %}
 
-        {% set election_ids = results|map(attribute='election_id')|unique|list %}
+        {% set election_ids =
+          results|map(attribute='election_id')|unique|list %}
 
         {% for eid in election_ids %}
 
-          {% set election_results =
-            results|selectattr('election_id', 'equalto', eid)|list %}
+            {% set election_results =
+             results|selectattr('election_id', 'equalto', eid)|list %}
 
           <article class="panel">
 
@@ -328,25 +1069,35 @@ th {
 
             <h3>Candidate results</h3>
 
-            <table>
-              <thead>
-                <tr>
-                  <th>Candidate</th>
-                  <th>Party</th>
-                  <th>Votes</th>
-                </tr>
-              </thead>
+            <div class="table-wrapper">
 
-              <tbody>
-                {% for candidate in election_results %}
+              <table>
+
+                <thead>
                   <tr>
-                    <td>{{ candidate.name }}</td>
-                    <td>{{ candidate.party }}</td>
-                    <td>{{ candidate.vote_count }}</td>
+                    <th>Candidate</th>
+                    <th>Party</th>
+                    <th>Votes</th>
                   </tr>
-                {% endfor %}
-              </tbody>
-            </table>
+                </thead>
+
+                <tbody>
+
+                  {% for candidate in election_results %}
+
+                    <tr>
+                      <td>{{ candidate.name }}</td>
+                      <td>{{ candidate.party }}</td>
+                      <td>{{ candidate.vote_count }}</td>
+                    </tr>
+
+                  {% endfor %}
+
+                </tbody>
+
+              </table>
+
+            </div>
 
           </article>
 
@@ -355,8 +1106,14 @@ th {
       {% else %}
 
         <div class="panel">
-          Results have not yet been announced.
-          Please check again after the scheduled announcement time.
+
+          <h2>No results available</h2>
+
+          <p>
+            Results have not yet been announced.
+            Please check again after the scheduled announcement time.
+          </p>
+
         </div>
 
       {% endif %}
@@ -367,34 +1124,82 @@ th {
 
 </main>
 
-  <footer>
-    <div class="wrap foot">
-    <p> © <span id="year"></span> CivicVote Portal · Developed by @WanoCoder </p>
-      <p>Questions or feedback? <a href="mailto:Yogeshwanocoder@gmail.com">Yogeshwanocoder@gmail.com</a></p>
-    </div>
-  </footer>
 
-  <script>
-    const root = document.documentElement;
-    const toggle = document.getElementById("themeToggle");
-    const saved = localStorage.getItem("votesphere-theme");
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+<!-- FOOTER -->
 
-    function setTheme(theme) {
-      root.dataset.theme = theme;
-      toggle.textContent = theme === "dark" ? "☀" : "☾";
-      toggle.title = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+<footer>
+
+  <div class="container footer-content">
+
+    <p>
+      © <span id="year"></span>
+      CivicVote Portal · Developed by @WanoCoder
+    </p>
+
+    <p>
+      Questions or feedback?
+      <a href="mailto:Yogeshwanocoder@gmail.com">
+        Contact us
+      </a>
+    </p>
+
+  </div>
+
+</footer>
+
+
+<script>
+
+  const root = document.documentElement;
+  const toggle = document.getElementById("themeToggle");
+
+  const saved = localStorage.getItem("votesphere-theme");
+
+  const systemDark =
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  function setTheme(theme) {
+
+    root.dataset.theme = theme;
+
+    if (toggle) {
+
+      toggle.textContent =
+        theme === "dark" ? "☀️" : "☾";
+
+      toggle.title =
+        theme === "dark"
+        ? "Switch to light theme"
+        : "Switch to dark theme";
+
       toggle.setAttribute("aria-label", toggle.title);
-      localStorage.setItem("votesphere-theme", theme);
+
     }
 
-    setTheme(saved || (systemDark ? "dark" : "light"));
-    toggle.addEventListener("click", () =>
-      setTheme(root.dataset.theme === "dark" ? "light" : "dark")
-    );
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+    localStorage.setItem("votesphere-theme", theme);
+
+  }
+
+  setTheme(saved || (systemDark ? "dark" : "light"));
+
+  if (toggle) {
+
+    toggle.addEventListener("click", () => {
+
+      const nextTheme =
+        root.dataset.theme === "dark" ? "light" : "dark";
+
+      setTheme(nextTheme);
+
+    });
+
+  }
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
 </body>
 </html>
-
-        
