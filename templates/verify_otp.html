@@ -74,10 +74,9 @@
                value="{{ csrf_token() }}">
 
         <input
-            type="email"
+            type="hidden"
             name="email"
-            placeholder="Registered email"
-            required
+            value="{{ email }}"
         >
 
         <input

@@ -250,6 +250,8 @@ def forgot_password():
             "If the account exists and the resend cooldown "
             "has passed, a verification code has been sent."
         )
+        if otp_created:
+            return redirect(url_for("password_reset.verify_reset_otp",email=email))
 
     return render_template(
         "forgot_password.html",
@@ -268,7 +270,7 @@ def forgot_password():
 def verify_reset_otp():
 
     message = None
-
+    email = request.args.get("email","").strip().lower()
     if request.method == "POST":
 
         email = request.form.get(
@@ -401,7 +403,8 @@ def verify_reset_otp():
 
     return render_template(
         "verify_otp.html",
-        message=message
+        message=message,
+        email=email
     )
 
 
