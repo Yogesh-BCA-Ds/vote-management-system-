@@ -5,6 +5,7 @@ from backend.owner_setup import create_initial_owner
 from backend.auth import approved_required, owner_required,voter_required
 from dotenv import load_dotenv
 from flask_wtf.csrf import CSRFProtect
+from backend.owner_management import register_owner_management
 import os
 import psycopg2
 from psycopg2.extras import RealDictCursor
@@ -106,9 +107,80 @@ def create_owner():
     create_initial_owner(get_db)
     
 @app.route("/")
-def home_page():
-    return render_template("home_page.html")
+@app.route("/public/<section>")
+def home_page(section="home"):
 
+    allowed_sections = {
+        "home", "about", "completed",
+        "ongoing", "upcoming", "results"
+    }
+
+    if section not in allowed_sections:
+        abort(404)
+
+    now = datetime.utcnow() + timedelta(hours=5, minutes=30)
+    elections = []
+    results = []
+    conn = get_db()
+    try:
+        # Automatically update election statuses.
+        conn.execute("""
+            UPDATE election
+            SET status = CASE
+                WHEN status = 'cancelled' THEN 'cancelled'
+                WHEN start_date > %s THEN 'upcoming'
+                WHEN end_date > %s THEN 'ongoing'
+                ELSE 'completed'
+            END
+        """, (now, now))
+
+        conn.commit()
+
+        # Fetch election information.
+        if section in ("completed", "ongoing", "upcoming"):
+
+            elections = conn.execute("""
+                SELECT election_id, title, des,
+                       start_date, end_date, result_date,
+                       status, election_type, elg
+                FROM election
+                WHERE status = %s
+                ORDER BY start_date DESC
+            """, (section,)).fetchall()
+
+        # Fetch announced results.
+        elif section == "results":
+
+            results = conn.execute("""
+                SELECT
+                    e.election_id,
+                    e.title,
+                    e.result_date,
+                    c.candidate_id,
+                    c.name,
+                    c.party,
+                    c.vote_count
+                FROM election e
+                JOIN candidate c
+                    ON c.election_id = e.election_id
+                WHERE e.status = 'completed'
+                  AND e.result_date <= %s
+                  AND c.approval_status = 'approved'
+                ORDER BY e.election_id,
+                         c.vote_count DESC
+            """, (now,)).fetchall()
+
+    finally:
+        conn.close()
+        
+
+    return render_template(
+        "home_page.html",
+        section=section,
+        elections=elections,
+        results=results
+    )
+    
 @app.route("/login", methods=["POST","GET"])
 def login():
     if request.method == "GET":
@@ -1206,9 +1278,12 @@ def review_candidate(candidate_id):
         conn.close()
 
     return redirect(url_for("owner_candidates"))
+
+register_owner_management(app,get_db,owner_required)
     
 if __name__ == '__main__':
     app.run(debug=False)
+
 
 
 

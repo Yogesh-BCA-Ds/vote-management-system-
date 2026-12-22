@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Edit Election | CivicVote</title>
+
+    <style>
+        body {
+            background: #0b1120;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 25px;
+        }
+
+        form {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 25px;
+            background: #151f31;
+            border-radius: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            background: #0b1120;
+            color: white;
+            border: 1px solid #334155;
+            border-radius: 7px;
+        }
+
+        button, a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 18px;
+            background: #6366f1;
+            color: white;
+            border: 0;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<form method="POST">
+
+    <h1>Edit Election</h1>
+
+    <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+    <label>Election title</label>
+    <input type="text"
+           name="title"
+           value="{{ election.title }}"
+           required>
+
+    <label>Description</label>
+    <textarea name="des" required>{{ election.des }}</textarea>
+
+    <label>Start date</label>
+    <input type="datetime-local"
+           name="start_date"
+           value="{{ election.start_date.strftime('%Y-%m-%dT%H:%M') }}"
+           required>
+
+    <label>End date</label>
+    <input type="datetime-local"
+           name="end_date"
+           value="{{ election.end_date.strftime('%Y-%m-%dT%H:%M') }}"
+           required>
+
+    <label>Result announcement date</label>
+    <input type="datetime-local"
+           name="result_date"
+           value="{{ election.result_date.strftime('%Y-%m-%dT%H:%M') }}"
+           required>
+
+    <label>Election type</label>
+    <select name="election_type" required>
+        <option value="local"
+            {% if election.election_type == 'local' %}selected{% endif %}>
+            Local
+        </option>
+
+        <option value="state"
+            {% if election.election_type == 'state' %}selected{% endif %}>
+            State
+        </option>
+
+        <option value="national"
+            {% if election.election_type == 'national' %}selected{% endif %}>
+            National
+        </option>
+
+        <option value="org"
+            {% if election.election_type == 'org' %}selected{% endif %}>
+            Organisational
+        </option>
+    </select>
+
+    <label>Eligible regions</label>
+    <input type="text"
+           name="elg"
+           value="{{ election.elg }}"
+           placeholder="all or karnataka,tamil_nadu"
+           required>
+
+    <button type="submit">Save Changes</button>
+
+    <a href="{{ url_for('owner_manage') }}">
+        Cancel
+    </a>
+
+</form>
+
+</body>
+</html>

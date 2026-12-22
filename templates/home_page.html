@@ -51,6 +51,79 @@
     .developer:hover b { color:var(--accent); }
     @media(max-width:720px){nav{padding:15px 0;align-items:flex-start}.nav-right{gap:9px;flex-wrap:wrap;justify-content:flex-end}.developer{display:none}main{padding:42px 0 52px}.hero{grid-template-columns:1fr;gap:32px}h1{letter-spacing:-1.5px}.about{margin-top:42px}}
     @media(max-width:390px){.brand{font-size:1rem}.btn{padding:9px 11px}.nav-right{gap:6px}}
+    
+.public-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.public-links a {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 650;
+    padding: 8px 0;
+}
+
+.public-links a:hover,
+.public-links a.active {
+    color: var(--accent);
+}
+
+@media(max-width: 900px) {
+    nav {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    .public-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding: 8px 0;
+    }
+
+    .public-links a {
+        white-space: nowrap;
+    }
+}
+
+.election-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    color: var(--accent);
+}
+
+@media(max-width: 600px) {
+    table {
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 8px 5px;
+    }
+}
+
+
   </style>
 </head>
 <body>
@@ -60,61 +133,243 @@
     🗳️ Civic<span>Vote Portal</span>
       </a>
       <div class="nav-right">
-        <a class= "developer" href="https://www.youtube.com/@wanocoder"> @Wano Coder </a>
-        <button class="btn theme" id="themeToggle" type="button"
-                aria-label="Switch colour theme" title="Switch theme">☾</button>
-        <a class="btn" href="{{ url_for('login') }}">Login</a>
-        <a class="btn primary" href="{{ url_for('register_page') }}">Sign up</a>
-      </div>
-    </nav>
-  </header>
+           
+<header>
+  <nav class="wrap">
 
-  <main class="wrap">
+    <a class="brand" href="{{ url_for('home_page') }}">
+      🗳️ Civic<span>Vote Portal</span>
+    </a>
+
+    <div class="public-links">
+
+      <a href="{{ url_for('home_page', section='home') }}">
+        Home
+      </a>
+
+      <a href="{{ url_for('home_page', section='about') }}">
+        About
+      </a>
+
+      <a href="{{ url_for('home_page', section='completed') }}">
+        Completed
+      </a>
+
+      <a href="{{ url_for('home_page', section='ongoing') }}">
+        Ongoing
+      </a>
+
+      <a href="{{ url_for('home_page', section='upcoming') }}">
+        Upcoming
+      </a>
+
+      <a href="{{ url_for('home_page', section='results') }}">
+        Results
+      </a>
+
+    </div>
+
+    <div class="nav-right">
+
+      <a class="developer"
+         href="https://www.youtube.com/@wanocoder">
+        @Wano Coder
+      </a>
+
+      <button class="btn theme" id="themeToggle"
+              type="button">☾</button>
+
+      <a class="btn" href="{{ url_for('login') }}">
+        Login
+      </a>
+
+      <a class="btn primary"
+         href="{{ url_for('register_page') }}">
+        Sign up
+      </a>
+
+    </div>
+
+  </nav>
+</header>
+</div>
+
+<main class="wrap">
+
+  {% if section == "home" %}
+
     <section class="hero">
       <div>
         <span class="eyebrow">ELECTION MANAGEMENT PROJECT</span>
+
         <h1>A clearer way to manage <span>elections.</span></h1>
+
         <p class="intro">
-          CivicVote Portal is an independent educational project
-designed to demonstrate voter registration, candidate
-applications, and election administration through a
-web-based application.
+          CivicVote Portal provides election information,
+          voter registration and candidate applications
+          through one platform.
         </p>
+
         <div class="actions">
-          <a class="btn primary" href="{{ url_for('register_page') }}">Get started &rarr;</a>
-          <a class="btn" href="{{ url_for('login') }}">Already registered? Login</a>
+          <a class="btn primary"
+             href="{{ url_for('register_page') }}">
+            Get started
+          </a>
+
+          <a class="btn" href="{{ url_for('login') }}">
+            Login
+          </a>
         </div>
-        <p class="note">A student project focused on clear workflows and responsible access.</p>
       </div>
 
       <aside class="panel">
-        <h2>Everything starts with clarity.</h2>
-        <p>A straightforward experience for the people involved in an election.</p>
-        <div class="feature">
-          <div class="feature-icon">👤</div>
-          <div><strong>Account registration</strong><small>Submit an application to join the platform.</small></div>
-        </div>
-        <div class="feature">
-          <div class="feature-icon">📋</div>
-          <div><strong>Candidate information</strong><small>Keep candidate details organized by election.</small></div>
-        </div>
-        <div class="feature">
-          <div class="feature-icon">⚙️</div>
-          <div><strong>Election administration</strong><small>Manage election details and application approvals.</small></div>
-        </div>
+        <h2>Welcome to CivicVote</h2>
+        <p>Explore elections and their published results.</p>
       </aside>
     </section>
 
+  {% elif section == "about" %}
+
     <section class="about">
-      <h2>About the platform</h2>
+      <h1>About CivicVote</h1>
+
       <p>
-        Built with Python, Flask, HTML, and CSS, this project explores how
-        a web application can bring registration, election information,
-        and administrative tasks into one place. It is an educational
-        project, not a certified platform for official public elections.
+        CivicVote is an educational election management
+        project developed using Python, Flask,
+        PostgreSQL, HTML and CSS.
       </p>
     </section>
-  </main>
+
+  {% elif section in ["completed", "ongoing", "upcoming"] %}
+
+    <section>
+      <h1>{{ section|capitalize }} Elections</h1>
+
+      {% if elections %}
+
+        <div class="election-grid">
+
+          {% for election in elections %}
+
+            <article class="panel">
+
+              <h2>{{ election.title }}</h2>
+
+              <p>{{ election.des }}</p>
+
+              <p>
+                <strong>Election type:</strong>
+                {{ election.election_type }}
+              </p>
+
+              <p>
+                <strong>Starts:</strong>
+                {{ election.start_date }}
+              </p>
+
+              <p>
+                <strong>Ends:</strong>
+                {{ election.end_date }}
+              </p>
+
+              <p>
+                <strong>Status:</strong>
+                {{ election.status|capitalize }}
+              </p>
+
+              <p>
+                <strong>Eligible regions:</strong>
+                {{ election.elg }}
+              </p>
+
+              <p>
+                <strong>Result announcement:</strong>
+                {{ election.result_date }}
+              </p>
+
+              <p class="note">
+                Sign in with your respective role to
+                access election-related activities.
+              </p>
+
+            </article>
+
+          {% endfor %}
+
+        </div>
+
+      {% else %}
+
+        <div class="panel">
+          No {{ section }} elections available.
+        </div>
+
+      {% endif %}
+    </section>
+
+  {% elif section == "results" %}
+
+    <section>
+      <h1>Election Results</h1>
+
+      {% if results %}
+
+        {% set election_ids = results|map(attribute='election_id')|unique|list %}
+
+        {% for eid in election_ids %}
+
+          {% set election_results =
+            results|selectattr('election_id', 'equalto', eid)|list %}
+
+          <article class="panel">
+
+            <h2>{{ election_results[0].title }}</h2>
+
+            <p>
+              Results announced:
+              {{ election_results[0].result_date }}
+            </p>
+
+            <h3>Candidate results</h3>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Candidate</th>
+                  <th>Party</th>
+                  <th>Votes</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {% for candidate in election_results %}
+                  <tr>
+                    <td>{{ candidate.name }}</td>
+                    <td>{{ candidate.party }}</td>
+                    <td>{{ candidate.vote_count }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+
+          </article>
+
+        {% endfor %}
+
+      {% else %}
+
+        <div class="panel">
+          Results have not yet been announced.
+          Please check again after the scheduled announcement time.
+        </div>
+
+      {% endif %}
+
+    </section>
+
+  {% endif %}
+
+</main>
 
   <footer>
     <div class="wrap foot">
