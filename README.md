@@ -28,16 +28,16 @@ It provides separate experiences for three roles: Owner, Voter and Candidate. Ea
 - [Development Environment](#-development-environment)
 - [Key Features](#-key-features)
 - [User Roles](#-user-roles)
-- [Owner Administration](#️-owner-administration)
+- [Owner Administration](#-owner-administration)
 - [Security Measures](#-security-measures)
-- [Technology Stack](#️-technology-stack)
-- [Project Structure](#️-project-structure)
-- [Database](#️-database)
+- [Technology Stack](#-technology-stack)
+- [Project Structure](#-project-structure)
+- [Database](#-database)
 - [Live Deployment](#-live-deployment)
 - [Running Locally](#-running-locally)
-- [Developer](#‍-developer)
+- [Developer](#-developer)
 - [Copyright and Usage](#-copyright-and-usage)
-- [Disclaimer](#️-disclaimer)
+- [Disclaimer](#-disclaimer)
 
 ---
 
@@ -106,7 +106,7 @@ Owner| Administrative management and election oversight
 Voter| View eligible elections and participate in voting
 Candidate| Submit candidate applications and access candidate features after approval
 
-## 🛠️ Owner Administration
+## 🛠 Owner Administration
 
 The Owner is responsible for managing the administrative side of CivicVote.
 
@@ -173,7 +173,7 @@ Protected application functionality requires authentication and appropriate auth
 
 ---
 
-## 🛠️ Technology Stack
+## 🛠 Technology Stack
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
@@ -202,7 +202,7 @@ Protected application functionality requires authentication and appropriate auth
 
 ---
 
-## 🏗️ Project Structure
+## 🏗 Project Structure
 
 The project follows a modular structure to keep application functionality, templates and static resources organised.
 
@@ -227,7 +227,7 @@ vote-management-system/
 
 ---
 
-## 🗄️ Database
+## 🗄 Database
 
 CivicVote uses PostgreSQL, hosted through Neon.
 
@@ -308,7 +308,7 @@ http://127.0.0.1:5000/
 
 ---
 
-## 👨‍💻 Developer
+## 💻 Developer
 
 Developed by Yogesh
 
@@ -334,7 +334,7 @@ All third-party libraries and dependencies remain subject to their respective li
 
 ---
 
-## ⚠️ Disclaimer
+## ⚠ Disclaimer
 
 CivicVote is an independent educational software project developed to demonstrate election-management workflows and full-stack application development.
 
