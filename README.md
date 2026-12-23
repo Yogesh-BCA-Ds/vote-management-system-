@@ -23,25 +23,25 @@ It provides separate experiences for three roles: Owner, Voter and Candidate. Ea
 
 ## 📌 Table of Contents
 
-- [Problem Statement](#-problem-statement)
-- [Application Screenshots](#-application-screenshots)
-- [Development Environment](#-development-environment)
-- [Key Features](#-key-features)
-- [User Roles](#-user-roles)
-- [Owner Administration](#-owner-administration)
-- [Security Measures](#-security-measures)
-- [Technology Stack](#-technology-stack)
-- [Project Structure](#-project-structure)
-- [Database](#-database)
-- [Live Deployment](#-live-deployment)
-- [Running Locally](#-running-locally)
-- [Developer](#-developer)
-- [Copyright and Usage](#-copyright-and-usage)
-- [Disclaimer](#-disclaimer)
+- [Problem Statement](#problem-statement)
+- [Application Screenshots](#application-screenshots)
+- [Development Environment](#development-environment)
+- [Key Features](#key-features)
+- [User Roles](#user-roles)
+- [Owner Administration](#owner-administration)
+- [Security Measures](#security-measures)
+- [Technology Stack](#technology-stack)
+- [Project Structure](#project-structure)
+- [Database](#database)
+- [Live Deployment](#live-deployment)
+- [Running Locally](#running-locally)
+- [Developer](#developer)
+- [Copyright and Usage](#copyright-and-usage)
+- [Disclaimer](#disclaimer)
 
 ---
 
-## 🎯 Problem Statement
+## Problem Statement
 
 Managing elections manually can make it difficult to organise voter records, verify eligibility, review candidate applications, prevent repeated voting and publish results.
 
@@ -55,7 +55,7 @@ The system provides:
 - Election scheduling and eligibility management.
 - Controlled voting and result publication.
 
-## 📸 Application Screenshots
+## Application Screenshots
 
 The following screenshots demonstrate the application's public interface and available user workflows.
 
@@ -75,13 +75,13 @@ Note: Screenshots are illustrative demonstrations of the application and may con
 
 More screenshots are available in the [screenshots directory](https://github.com/Yogesh-BCA-Ds/vote-management-system-/tree/main/screenshots).
 
-## 💻 Development Environment
+## Development Environment
 
 I developed CivicVote using antiX Linux, a lightweight Linux distribution based on Debian. I used the Sakura terminal to run development commands, manage the project with Git, install Python dependencies and start the application locally. This setup provided a simple, responsive workspace for building and testing the website.
 
 ---
 
-## ✨ Key Features
+## Key Features
 
 - Three user roles: Owner, Voter and Candidate.
 - Voter approval: Owner approval is required before a voter can participate in voting.
@@ -97,7 +97,7 @@ I developed CivicVote using antiX Linux, a lightweight Linux distribution based 
 
 ---
 
-## 👥 User Roles
+## User Roles
 
 CivicVote separates application functionality according to the user's role.
 
@@ -106,7 +106,7 @@ Owner| Administrative management and election oversight
 Voter| View eligible elections and participate in voting
 Candidate| Submit candidate applications and access candidate features after approval
 
-## 🛠 Owner Administration
+## Owner Administration
 
 The Owner is responsible for managing the administrative side of CivicVote.
 
@@ -129,7 +129,7 @@ This separation helps prevent ordinary users from obtaining administrative privi
 
 ---
 
-## 🔐 Security Measures
+## Security Measures
 
 Security has been considered throughout the development of CivicVote. The application incorporates several measures to protect accounts and restrict sensitive operations.
 
@@ -173,7 +173,7 @@ Protected application functionality requires authentication and appropriate auth
 
 ---
 
-## 🛠 Technology Stack
+## Technology Stack
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
@@ -202,7 +202,7 @@ Protected application functionality requires authentication and appropriate auth
 
 ---
 
-## 🏗 Project Structure
+## Project Structure
 
 The project follows a modular structure to keep application functionality, templates and static resources organised.
 
@@ -227,7 +227,7 @@ vote-management-system/
 
 ---
 
-## 🗄 Database
+## Database
 
 CivicVote uses PostgreSQL, hosted through Neon.
 
@@ -244,7 +244,7 @@ Database connection credentials are configured through environment variables rat
 
 ---
 
-## 🚀 Live Deployment
+## Live Deployment
 
 The application is deployed using Vercel.
 
@@ -258,7 +258,7 @@ Some administrative features are restricted to the designated Owner account and 
 
 ---
 
-## 💻 Running Locally
+## Running Locally
 
 Prerequisites
 
@@ -308,7 +308,7 @@ http://127.0.0.1:5000/
 
 ---
 
-## 💻 Developer
+## Developer
 
 Developed by Yogesh
 
@@ -320,7 +320,7 @@ CivicVote represents my work in full-stack web application development, backend 
 
 ---
 
-## © Copyright and Usage
+## Copyright and Usage
 
 Copyright © 2026 Yogesh. All Rights Reserved.
 
@@ -334,7 +334,7 @@ All third-party libraries and dependencies remain subject to their respective li
 
 ---
 
-## ⚠ Disclaimer
+## Disclaimer
 
 CivicVote is an independent educational software project developed to demonstrate election-management workflows and full-stack application development.
 
