@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
+    <title>Owner Management | CivicVote</title>
+
+    
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/owner.css') }}">
+</head>
+
+<body>
+
+<h1>Owner Management Dashboard</h1>
+
+<nav>
+    <a href="#elections">Elections</a>
+    <a href="#voters">Voters</a>
+    <a href="#candidates">Candidates</a>
+    <a href="{{ url_for('manager') }}">Back to Manager</a>
+</nav>
+
+<section id="elections">
+
+    <h2>All Elections</h2>
+
+    <div class="table-wrap">
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Result date</th>
+                <th>Type</th>
+                <th>Region</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for e in elections %}
+
+            <tr>
+                <td>{{ e.election_id }}</td>
+                <td>{{ e.title }}</td>
+                <td>{{ e.des }}</td>
+                <td>{{ e.start_date }}</td>
+                <td>{{ e.end_date }}</td>
+                <td>{{ e.result_date }}</td>
+                <td>{{ e.election_type }}</td>
+                <td>{{ e.elg }}</td>
+                <td>{{ e.status }}</td>
+
+                <td>
+                    <div class="actions">
+
+                        <a href="{{ url_for(
+                            'owner_management.edit_election',
+                            election_id=e.election_id
+                        ) }}">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{{ url_for(
+                                  'owner_management.delete_election',
+                                  election_id=e.election_id
+                              ) }}"
+                              onsubmit="return confirm(
+                                  'Permanently delete this election and all its candidates and votes?'
+                              )">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <button class="danger">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+                </td>
+            </tr>
+
+            {% endfor %}
+        </table>
+
+    </div>
+</section>
+
+
+<section id="voters">
+
+    <h2>All Voters</h2>
+
+    <div class="table-wrap">
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>City</th>
+                <th>State</th>
+                <th>Country</th>
+                <th>Joined</th>
+                <th>Verified</th>
+                <th>Approval</th>
+                <th>Active</th>
+                <th>Action</th>
+            </tr>
+
+            {% for v in voters %}
+
+            <tr>
+                <td>{{ v.user_id }}</td>
+                <td>{{ v.first_name }} {{ v.last_name }}</td>
+                <td>{{ v.username }}</td>
+                <td>{{ v.email }}</td>
+                <td>{{ v.phone or '-' }}</td>
+                <td>{{ v.adress or '-' }}</td>
+                <td>{{ v.city or '-' }}</td>
+                <td>{{ v.state or '-' }}</td>
+                <td>{{ v.country or '-' }}</td>
+                <td>{{ v.date_joined }}</td>
+                <td>{{ v.is_verified }}</td>
+                <td>{{ v.application_status }}</td>
+                <td>{{ v.is_active }}</td>
+
+                <td>
+                    <form method="POST"
+                          action="{{ url_for(
+                              'owner_management.delete_voter',
+                              user_id=v.user_id
+                          ) }}"
+                          onsubmit="return confirm(
+                              'This also removes this voter\\'s vote records and recalculates totals. Continue?'
+                          )">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <button class="danger">
+                            Delete
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+
+            {% endfor %}
+        </table>
+
+    </div>
+</section>
+
+
+<section id="candidates">
+
+    <h2>All Candidates</h2>
+
+    <div class="table-wrap">
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>User ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Name</th>
+                <th>Party</th>
+                <th>Manifesto</th>
+                <th>Election</th>
+                <th>Approval</th>
+                <th>Votes</th>
+                <th>Action</th>
+            </tr>
+
+            {% for c in candidates %}
+
+            <tr>
+                <td>{{ c.candidate_id }}</td>
+                <td>{{ c.user_id }}</td>
+                <td>{{ c.username or '-' }}</td>
+                <td>{{ c.email or '-' }}</td>
+                <td>{{ c.name }}</td>
+                <td>{{ c.party }}</td>
+                <td>{{ c.manifesto }}</td>
+                <td>{{ c.election_title }}</td>
+                <td>{{ c.approval_status }}</td>
+                <td>{{ c.vote_count }}</td>
+
+                <td>
+                    <form method="POST"
+                          action="{{ url_for(
+                              'owner_management.delete_candidate',
+                              candidate_id=c.candidate_id
+                          ) }}"
+                          onsubmit="return confirm(
+                              'Delete this candidate?'
+                          )">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <button class="danger">
+                            Delete
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+
+            {% endfor %}
+        </table>
+
+    </div>
+</section>
+
+</body>
+</html>

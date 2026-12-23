@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
+    <title>Edit Election | CivicVote</title>
+
+    
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/election.css') }}">
+</head>
+
+<body>
+
+<form method="POST">
+
+    <h1>Edit Election</h1>
+
+    <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+    <label>Election title</label>
+    <input type="text"
+           name="title"
+           value="{{ election.title }}"
+           required>
+
+    <label>Description</label>
+    <textarea name="des" required>{{ election.des }}</textarea>
+
+    <label>Start date</label>
+    <input type="datetime-local"
+           name="start_date"
+           value="{{ election.start_date.strftime('%Y-%m-%dT%H:%M') }}"
+           required>
+
+    <label>End date</label>
+    <input type="datetime-local"
+           name="end_date"
+           value="{{ election.end_date.strftime('%Y-%m-%dT%H:%M') }}"
+           required>
+
+    <label>Result announcement date</label>
+    <input type="datetime-local"
+           name="result_date"
+           value="{{ election.result_date.strftime('%Y-%m-%dT%H:%M') }}"
+           required>
+
+    <label>Election type</label>
+    <select name="election_type" required>
+        <option value="local"
+            {% if election.election_type == 'local' %}selected{% endif %}>
+            Local
+        </option>
+
+        <option value="state"
+            {% if election.election_type == 'state' %}selected{% endif %}>
+            State
+        </option>
+
+        <option value="national"
+            {% if election.election_type == 'national' %}selected{% endif %}>
+            National
+        </option>
+
+        <option value="org"
+            {% if election.election_type == 'org' %}selected{% endif %}>
+            Organisational
+        </option>
+    </select>
+
+    <label>Eligible regions</label>
+    <input type="text"
+           name="elg"
+           value="{{ election.elg }}"
+           placeholder="all or karnataka,tamil_nadu"
+           required>
+
+    <button type="submit">Save Changes</button>
+
+    <a href="{{ url_for('owner_management.owner_manage') }}">
+        Cancel
+    </a>
+
+</form>
+
+</body>
+</html>

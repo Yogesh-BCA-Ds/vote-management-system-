@@ -3,46 +3,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Applications | CivicVote Portal</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 24px;
-            font-family: system-ui, sans-serif;
-            background: #0b1120;
-            color: #f8fafc;
-        }
-        main { max-width: 1000px; margin: auto; }
-        .panel {
-            background: #111827;
-            border: 1px solid #334155;
-            border-radius: 16px;
-            padding: 22px;
-            margin: 18px 0;
-            overflow-wrap: anywhere;
-        }
-        p, .muted { color: #aab6cc; }
-        .status { color: #c7d2fe; font-weight: 700; }
-        button, .button {
-            display: inline-block;
-            border: 0;
-            border-radius: 8px;
-            padding: 10px 14px;
-            margin: 4px 5px 4px 0;
-            background: #6366f1;
-            color: white;
-            font-weight: 700;
-            text-decoration: none;
-            cursor: pointer;
-        }
-        .reject { background: #991b1b; }
-        .back { background: #253149; }
-        form { display: inline-block; }
-        @media (max-width: 600px) {
-            body { padding: 14px; }
-            .panel { padding: 16px; }
-            form, form button { max-width: 100%; }
-        }
-    </style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>    
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/candidate.css') }}">
 </head>
 <body>
 <main>
