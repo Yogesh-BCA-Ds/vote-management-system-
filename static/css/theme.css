@@ -1,6 +1,7 @@
 :root {
     color-scheme: light;
 
+    
     --bg: #f4f7fc;
     --surface: #ffffff;
     --surface-soft: #f8faff;
@@ -25,6 +26,7 @@
     --accent: var(--primary);
     --accent-hover: var(--primary-hover);
     --soft: var(--surface-soft);
+    --line: var(--border);
 }
 
 [data-theme="dark"] {
@@ -53,4 +55,5 @@
     --accent: var(--primary);
     --accent-hover: var(--primary-hover);
     --soft: var(--surface-soft);
+    --line: var(--border);
 }

@@ -173,7 +173,7 @@ def home_page(section="home"):
             """, (now,)).fetchall()
             
                 # Public dashboard statistics
-        if section == "public_dashboard":
+        if section in ("home","public_dashboard"):
 
             stats["total_voters"] = conn.execute("""
                 SELECT COUNT(*) AS total
@@ -257,7 +257,8 @@ def login():
         except (ValueError, TypeError):
             password_matches = False
 
-        if not password_matches and stored_password == password:
+        is_hash = stored_password.startswith(("pbkdf2:","scrypt:"))
+        if not password_matches and not is_hash and  stored_password == password:
             password_matches = True
             conn.execute("""
                 UPDATE newuser

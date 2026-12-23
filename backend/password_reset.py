@@ -50,7 +50,8 @@ def send_otp_email(receiver_email, otp):
 
     sender_email = os.getenv("MAIL_USERNAME")
     app_password = os.getenv("MAIL_PASSWORD")
-
+    mail_server = os.getenv("MAIL_SERVER","smtp.gmail.com")
+    mail_port = int(os.getenv("MAIL_PORT","587")
     if not sender_email or not app_password:
         raise RuntimeError("Gmail SMTP credentials are missing.")
 
@@ -80,7 +81,7 @@ CivicVote Team
 """
     )
 
-    with smtplib.SMTP("smtp.gmail.com", 587) as server:
+    with smtplib.SMTP(mail_server,mail_port) as server:
 
         server.starttls()
 
