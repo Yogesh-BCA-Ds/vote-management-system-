@@ -28,16 +28,16 @@ It provides separate experiences for three roles: Owner, Voter and Candidate. Ea
 - [Development Environment](#-development-environment)
 - [Key Features](#-key-features)
 - [User Roles](#-user-roles)
-- [Owner Administration](#-owner-administration)
+- [Owner Administration](#️-owner-administration)
 - [Security Measures](#-security-measures)
-- [Technology Stack](#-technology-stack)
-- [Project Structure](#-project-structure)
-- [Database](#-database)
+- [Technology Stack](#️-technology-stack)
+- [Project Structure](#️-project-structure)
+- [Database](#️-database)
 - [Live Deployment](#-live-deployment)
 - [Running Locally](#-running-locally)
-- [Developer](#-developer)
+- [Developer](#‍-developer)
 - [Copyright and Usage](#-copyright-and-usage)
-- [Disclaimer](#-disclaimer)
+- [Disclaimer](#️-disclaimer)
 
 ---
 
