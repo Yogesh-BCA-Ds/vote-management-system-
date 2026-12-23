@@ -7,7 +7,10 @@
 
   <meta name="description"
         content="CivicVote Portal - An educational election management platform.">
-
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
   <title>CivicVote Portal | Election Management</title>
 
   <meta name="google-site-verification"
@@ -1149,56 +1152,7 @@
 
 
 <script>
-
-  const root = document.documentElement;
-  const toggle = document.getElementById("themeToggle");
-
-  const saved = localStorage.getItem("votesphere-theme");
-
-  const systemDark =
-    window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-  function setTheme(theme) {
-
-    root.dataset.theme = theme;
-
-    if (toggle) {
-
-      toggle.textContent =
-        theme === "dark" ? "☀️" : "☾";
-
-      toggle.title =
-        theme === "dark"
-        ? "Switch to light theme"
-        : "Switch to dark theme";
-
-      toggle.setAttribute("aria-label", toggle.title);
-
-    }
-
-    localStorage.setItem("votesphere-theme", theme);
-
-  }
-
-  setTheme(saved || (systemDark ? "dark" : "light"));
-
-  if (toggle) {
-
-    toggle.addEventListener("click", () => {
-
-      const nextTheme =
-        root.dataset.theme === "dark" ? "light" : "dark";
-
-      setTheme(nextTheme);
-
-    });
-
-  }
-
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
-
+  document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>

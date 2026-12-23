@@ -1,0 +1,51 @@
+
+/* =================================
+   CIVICVOTE - GLOBAL THEME
+================================= */
+
+:root {
+    color-scheme: light;
+
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-soft: #f8faff;
+
+    --text: #17243b;
+    --muted: #68778e;
+
+    --border: #e5eaf2;
+
+    --primary: #315efb;
+    --primary-hover: #244bd6;
+
+    --success: #16a36a;
+    --danger: #dc3545;
+    --warning: #e6a23c;
+
+    --shadow: 0 4px 18px rgba(25, 42, 70, 0.06);
+
+    --radius: 12px;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #0b1120;
+    --surface: #151f31;
+    --surface-soft: #1b2940;
+
+    --text: #edf3ff;
+    --muted: #a5b2c8;
+
+    --border: #29364b;
+
+    --primary: #818cf8;
+    --primary-hover: #6366f1;
+
+    --success: #34d399;
+    --danger: #fb7185;
+    --warning: #fbbf24;
+
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+
+}
