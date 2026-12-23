@@ -1,0 +1,160 @@
+
+/* Styles migrated from owner_manage.html */
+body {
+            margin: 0;
+            padding: 25px;
+            background: #0b1120;
+            color: #f8fafc;
+            font-family: Arial, sans-serif;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        a, button {
+            padding: 10px 14px;
+            border: 0;
+            border-radius: 7px;
+            background: #6366f1;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .danger {
+            background: #dc2626;
+        }
+
+        section {
+            margin: 35px 0;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            background: #151f31;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            color: #a5b4fc;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+
+/* =====================================================
+   CIVICVOTE - SHARED THEME COMPATIBILITY LAYER
+   ===================================================== */
+
+body {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+.site-header,
+header {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+label,
+strong,
+th,
+h1, h2, h3, h4 {
+    color: var(--text);
+}
+
+p,
+.muted,
+.nav-note,
+.muted-small {
+    color: var(--muted);
+}
+
+input:not([type="radio"]):not([type="checkbox"]),
+textarea,
+select {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted) !important;
+}
+
+select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.card,
+.panel,
+.auth-card,
+.form-card,
+.dashboard-card,
+.stat-card,
+.choice,
+.empty-state {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+.button-secondary,
+.back {
+    background: var(--surface-soft) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+.form-links a,
+.pill,
+.status {
+    color: var(--primary);
+}
+
+.site-footer {
+    color: var(--muted) !important;
+    border-color: var(--border) !important;
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        flex-wrap: wrap;
+    }
+
+    table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    input,
+    textarea,
+    select {
+        max-width: 100%;
+    }
+}

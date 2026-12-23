@@ -1,54 +1,65 @@
-
 (function () {
+    "use strict";
+
     const STORAGE_KEY = "votesphere-theme";
 
-    function applyTheme(theme) {
-        const selectedTheme =
-            theme === "dark" ? "dark" : "light";
-
-        document.documentElement.dataset.theme =
-            selectedTheme;
-
-        const toggle =
-            document.getElementById("themeToggle");
-
-        if (toggle) {
-            const isDark = selectedTheme === "dark";
-
-            toggle.textContent = isDark ? "☀️" : "🌙";
-
-            toggle.title = isDark
-                ? "Switch to light theme"
-                : "Switch to dark theme";
-
-            toggle.setAttribute(
-                "aria-label",
-                toggle.title
-            );
+    function getTheme() {
+        try {
+            return localStorage.getItem(STORAGE_KEY) === "dark"
+                ? "dark"
+                : "light";
+        } catch {
+            return "light";
         }
     }
 
-    const savedTheme =
-        localStorage.getItem(STORAGE_KEY) || "light";
+    function applyTheme(theme) {
+        const selected = theme === "dark" ? "dark" : "light";
 
-    applyTheme(savedTheme);
+        document.documentElement.dataset.theme = selected;
+
+        const toggle = document.getElementById("themeToggle");
+
+        if (toggle) {
+            const dark = selected === "dark";
+
+            toggle.textContent = dark ? "☀️" : "🌙";
+            toggle.title = dark
+                ? "Switch to light theme"
+                : "Switch to dark theme";
+
+            toggle.setAttribute("aria-label", toggle.title);
+        }
+    }
+
+    function saveTheme(theme) {
+        try {
+            localStorage.setItem(STORAGE_KEY, theme);
+        } catch (error) {
+            console.warn("Theme preference could not be saved.");
+        }
+
+        applyTheme(theme);
+    }
+
+    applyTheme(getTheme());
 
     document.addEventListener("DOMContentLoaded", function () {
-        const toggle =
-            document.getElementById("themeToggle");
+        const toggle = document.getElementById("themeToggle");
 
-        if (!toggle) return;
+        if (toggle) {
+            toggle.addEventListener("click", function () {
+                const current =
+                    document.documentElement.dataset.theme;
 
-        toggle.addEventListener("click", function () {
-            const current =
-                document.documentElement.dataset.theme;
+                saveTheme(current === "dark" ? "light" : "dark");
+            });
+        }
+    });
 
-            const next =
-                current === "dark" ? "light" : "dark";
-
-            localStorage.setItem(STORAGE_KEY, next);
-            applyTheme(next);
-        });
+    window.addEventListener("storage", function (event) {
+        if (event.key === STORAGE_KEY) {
+            applyTheme(event.newValue);
+        }
     });
 })();
-

@@ -1,30 +1,30 @@
-
-/* =================================
-   CIVICVOTE - GLOBAL THEME
-================================= */
-
 :root {
     color-scheme: light;
 
-    --bg: #f5f7fb;
+    --bg: #f4f7fc;
     --surface: #ffffff;
     --surface-soft: #f8faff;
+    --surface-hover: #eef3ff;
 
     --text: #17243b;
     --muted: #68778e;
-
-    --border: #e5eaf2;
+    --border: #e3e9f2;
 
     --primary: #315efb;
     --primary-hover: #244bd6;
+    --primary-soft: #edf2ff;
 
-    --success: #16a36a;
+    --success: #159968;
     --danger: #dc3545;
-    --warning: #e6a23c;
+    --warning: #d99018;
 
-    --shadow: 0 4px 18px rgba(25, 42, 70, 0.06);
-
-    --radius: 12px;
+    --shadow: 0 8px 28px rgba(25, 42, 70, .07);
+    --radius: 14px;
+    /* Compatibility aliases for existing page styles */
+    --primary-dark: var(--primary-hover);
+    --accent: var(--primary);
+    --accent-hover: var(--primary-hover);
+    --soft: var(--surface-soft);
 }
 
 [data-theme="dark"] {
@@ -33,19 +33,24 @@
     --bg: #0b1120;
     --surface: #151f31;
     --surface-soft: #1b2940;
+    --surface-hover: #24344e;
 
     --text: #edf3ff;
     --muted: #a5b2c8;
-
     --border: #29364b;
 
     --primary: #818cf8;
     --primary-hover: #6366f1;
+    --primary-soft: #222b50;
 
     --success: #34d399;
     --danger: #fb7185;
     --warning: #fbbf24;
 
-    --shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
-
+    --shadow: 0 8px 28px rgba(0, 0, 0, .22);
+    /* Compatibility aliases */
+    --primary-dark: var(--primary-hover);
+    --accent: var(--primary);
+    --accent-hover: var(--primary-hover);
+    --soft: var(--surface-soft);
 }
