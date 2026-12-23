@@ -155,3 +155,137 @@ th {
         white-space: nowrap;
     }
 }
+
+/* =========================================
+   CIVICVOTE - PROFESSIONAL COMPONENT REFINEMENTS
+========================================= */
+
+/* Smooth interactions */
+a,
+button,
+.btn,
+.panel,
+.choice {
+    transition: all 0.2s ease;
+}
+
+/* Panels and form containers */
+.panel,
+.form-panel,
+.content-card,
+.form-card {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+/* Form fields */
+.field {
+    margin-bottom: 20px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    min-height: 44px;
+    border-radius: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(49, 94, 251, 0.12);
+}
+
+/* Buttons */
+.btn,
+.button,
+button {
+    cursor: pointer;
+}
+
+.btn:hover,
+.button:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active,
+.button:active {
+    transform: translateY(0);
+}
+
+/* Notices and messages */
+.notice,
+.message,
+.success-message {
+    border-radius: 10px;
+    padding: 13px 16px;
+    line-height: 1.5;
+}
+
+/* Selection cards */
+.choice {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.choice:hover {
+    border-color: var(--primary);
+    background: var(--surface-soft);
+}
+
+/* Empty states */
+.empty-state {
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    padding: 28px 20px;
+    text-align: center;
+    background: var(--surface-soft);
+}
+
+/* Tables */
+.table-wrap,
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+table th {
+    background: var(--surface-soft);
+    white-space: nowrap;
+}
+
+table td {
+    color: var(--text);
+}
+
+/* Keyboard accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Mobile refinements */
+@media (max-width: 600px) {
+    .panel,
+    .form-panel,
+    .content-card,
+    .form-card {
+        border-radius: 12px;
+    }
+
+    .notice,
+    .message {
+        padding: 11px 13px;
+    }
+}

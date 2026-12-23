@@ -48,19 +48,19 @@
             {{ error }}
         </div>
         {% endif %}
+       <div class="manager-actions">
+           <a class="button" href="{{ url_for('applications') }}">
+                 Review Account Applications
+           </a>
 
-        <div style="margin: 20px 0;">
-            <a class="button" href="{{ url_for('applications') }}">
-                Review account applications
-            </a>
-            <a href="{{ url_for('owner_candidates') }}">
+           <a class="button button-secondary" href="{{ url_for('owner_candidates') }}">
                 Review Candidate Applications
-            </a>
-            <a class="button"
-                 href="{{ url_for('owner_management.owner_manage') }}">
-                 Manage Elections, Voters & Candidates
-            </a>
-        </div>
+           </a>
+
+           <a class="button button-secondary" href="{{ url_for('owner_management.owner_manage') }}">
+                Manage Elections, Voters &amp; Candidates
+           </a>
+       </div>
 
         <div id="client-error" class="notice" role="alert" aria-live="polite" hidden></div>
         <form id="election-form" action="{{ url_for('admin') }}" method="POST" novalidate>

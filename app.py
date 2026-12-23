@@ -113,7 +113,7 @@ def home_page(section="home"):
 
     allowed_sections = {
         "home", "about", "completed",
-        "ongoing", "upcoming", "results"
+        "ongoing", "upcoming", "results","public_dashboard"
     }
 
     if section not in allowed_sections:
@@ -122,6 +122,7 @@ def home_page(section="home"):
     now = datetime.utcnow() + timedelta(hours=5, minutes=30)
     elections = []
     results = []
+    stats = {}
     conn = get_db()
     try:
         # Automatically update election statuses.
@@ -170,7 +171,45 @@ def home_page(section="home"):
                 ORDER BY e.election_id,
                          c.vote_count DESC
             """, (now,)).fetchall()
+            
+                # Public dashboard statistics
+        if section == "public_dashboard":
 
+            stats["total_voters"] = conn.execute("""
+                SELECT COUNT(*) AS total
+                FROM newuser
+                WHERE role = 'voter'
+            """).fetchone()["total"]
+
+            stats["total_votes"] = conn.execute("""
+                SELECT COUNT(*) AS total
+                FROM vote
+                WHERE is_valid = TRUE
+            """).fetchone()["total"]
+
+            stats["total_elections"] = conn.execute("""
+                SELECT COUNT(*) AS total
+                FROM election
+                WHERE status != 'cancelled'
+            """).fetchone()["total"]
+
+            stats["upcoming"] = conn.execute("""
+                SELECT COUNT(*) AS total
+                FROM election
+                WHERE status = 'upcoming'
+            """).fetchone()["total"]
+
+            stats["ongoing"] = conn.execute("""
+                SELECT COUNT(*) AS total
+                FROM election
+                WHERE status = 'ongoing'
+            """).fetchone()["total"]
+
+            stats["completed"] = conn.execute("""
+                SELECT COUNT(*) AS total
+                FROM election
+                WHERE status = 'completed'
+            """).fetchone()["total"]
     finally:
         conn.close()
         
@@ -179,7 +218,8 @@ def home_page(section="home"):
         "home_page.html",
         section=section,
         elections=elections,
-        results=results
+        results=results,
+        stats=stats
     )
     
 @app.route("/login", methods=["POST","GET"])
