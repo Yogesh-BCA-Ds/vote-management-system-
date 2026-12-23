@@ -58,31 +58,15 @@ The following screenshots demonstrate the application's public interface and ava
 
 Note: Screenshots are illustrative demonstrations of the application and may contain sample data.
 
-1. Public Homepage
+| Public homepage | Voter dashboard |
+|:--:|:--:|
+| ![CivicVote public homepage](screenshots/homepage.png) | ![Voter dashboard](screenshots/voter_dashboard.png) |
 
-"CivicVote Homepage" (screenshots/homepage.png)
+| Owner administration | Voter application review |
+|:--:|:--:|
+| ![Owner administration workspace](screenshots/admin_board.png) | ![Voter application review](screenshots/approval.png) |
 
-2. Voter Dashboard
-
-"Voter Dashboard" (screenshots/voter-dashboard.png)
-
-3. Candidate Dashboard
-
-"Candidate Dashboard" (screenshots/candidate-dashboard.png)
-
-4. Election Management
-
-"Election Management" (screenshots/election-management.png)
-
-5. Election Details
-
-"Election Details" (screenshots/election-details.png)
-
-6. Election Results
-
-"Election Results" (screenshots/election-results.png)
-
-More screenshots: "Open the complete screenshots directory" (https://github.com/Yogesh-BCA-Ds/vote-management-system-/tree/main/screenshots).
+More screenshots are available in the [screenshots directory](https://github.com/Yogesh-BCA-Ds/vote-management-system-/tree/main/screenshots).
 
 ---
 
@@ -180,18 +164,30 @@ Protected application functionality requires authentication and appropriate auth
 
 🛠️ Technology Stack
 
-Component| Technology
-Programming Language| Python
-Backend Framework| Flask
-Frontend| HTML, CSS, JavaScript
-Template Engine| Jinja
-Database| PostgreSQL
-Database Hosting| Neon
-Password Hashing| Werkzeug
-CSRF Protection| Flask-WTF
-Email Service| SMTP
-Deployment| Vercel
-Version Control| Git and GitHub
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask"/>
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5"/>
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3"/>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
+  <img src="https://img.shields.io/badge/Neon-00E599?style=for-the-badge&logo=neon&logoColor=black" alt="Neon"/>
+  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel"/>
+</p>
+
+| Component | Technology |
+|---|---|
+| Programming language | Python |
+| Backend framework | Flask |
+| Frontend | HTML, CSS, JavaScript |
+| Template engine | Jinja |
+| Database | PostgreSQL |
+| Database hosting | Neon |
+| Password hashing | Werkzeug |
+| CSRF protection | Flask-WTF |
+| Email service | SMTP |
+| Deployment | Vercel |
+| Version control | Git and GitHub |
 
 ---
 
