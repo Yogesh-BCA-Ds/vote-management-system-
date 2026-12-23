@@ -30,6 +30,7 @@ It provides separate experiences for three roles: Owner, Voter and Candidate. Ea
 - "Owner Administration" (#-owner-administration)
 - "Security Measures" (#-security-measures)
 - "Technology Stack" (#-technology-stack)
+- "Development Environment" (#-development-environment)
 - "Project Structure" (#-project-structure)
 - "Database" (#-database)
 - "Deployment" (#-deployment)
@@ -71,6 +72,10 @@ Note: Screenshots are illustrative demonstrations of the application and may con
 | ![CivicVote development area](screenshots/development_area.png) |
 
 More screenshots are available in the [screenshots directory](https://github.com/Yogesh-BCA-Ds/vote-management-system-/tree/main/screenshots).
+
+💻 Development Environment
+
+I developed CivicVote using antiX Linux, a lightweight Linux distribution based on Debian. I used the Sakura terminal to run development commands, manage the project with Git, install Python dependencies and start the application locally. This setup provided a simple, responsive workspace for building and testing the website.
 
 ---
 
