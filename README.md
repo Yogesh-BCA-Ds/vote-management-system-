@@ -66,6 +66,10 @@ Note: Screenshots are illustrative demonstrations of the application and may con
 |:--:|:--:|
 | ![Owner administration workspace](screenshots/admin_board.png) | ![Voter application review](screenshots/approval.png) |
 
+| Development area |
+|:--:|
+| ![CivicVote development area](screenshots/development_area.png) |
+
 More screenshots are available in the [screenshots directory](https://github.com/Yogesh-BCA-Ds/vote-management-system-/tree/main/screenshots).
 
 ---
